@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atlas AI — Packages & Platform Infrastructure</title>
+  <style>
+    /* --------------------------------------------------------------------------
+       GLOBAL STYLES & CSS VARIABLES
+       -------------------------------------------------------------------------- */
+    :root {
+      --atlas-white: #ffffff;
+      --atlas-bg: #F8FAFC;
+      --atlas-border: #E2E8F0;
+      --atlas-card-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+      --atlas-text-main: #0F172A;
+      --atlas-text-muted: #64748B;
+      --atlas-blue: #0A66C2;
+      --atlas-blue-hover: #084E96;
+      --atlas-soft-blue: #F0F7FF;
+      --atlas-accent-green: #10B981;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--atlas-bg);
+      color: var(--atlas-text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .section-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 60px 24px;
+    }
+
+    /* --------------------------------------------------------------------------
+       NAVBAR
+       -------------------------------------------------------------------------- */
+    .atlas-nav {
+      background: var(--atlas-white);
+      border-bottom: 1px solid var(--atlas-border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      background: var(--atlas-blue);
+      color: var(--atlas-white);
+      font-weight: 800;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .brand-titles {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-weight: 800;
+      font-size: 16px;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--atlas-text-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--atlas-text-muted);
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--atlas-blue);
+    }
+
+    /* --------------------------------------------------------------------------
+       HERO & PROGRESSION BAR
+       -------------------------------------------------------------------------- */
+    .hero-section {
+      text-align: center;
+      padding-top: 80px;
+      padding-bottom: 40px;
+    }
+
+    .tag-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      background: var(--atlas-soft-blue);
+      color: var(--atlas-blue);
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 16px;
+    }
+
+    .hero-title {
+      font-size: 48px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+      color: var(--atlas-text-main);
+    }
+
+    .hero-subtitle {
+      font-size: 18px;
+      color: var(--atlas-text-muted);
+      max-width: 700px;
+      margin: 0 auto 40px auto;
+    }
+
+    .progression-bar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      background: var(--atlas-white);
+      padding: 12px 24px;
+      border-radius: 100px;
+      border: 1px solid var(--atlas-border);
+      display: inline-flex;
+      box-shadow: var(--atlas-card-shadow);
+    }
+
+    .progression-step {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--atlas-text-muted);
+      padding: 6px 12px;
+      border-radius: 20px;
+      transition: all 0.2s ease;
+    }
+
+    .progression-step.active, .progression-step:hover {
+      color: var(--atlas-blue);
+      background: var(--atlas-soft-blue);
+    }
+
+    .step-num {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--atlas-border);
+      color: var(--atlas-text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+    }
+
+    .progression-step.active .step-num {
+      background: var(--atlas-blue);
+      color: var(--atlas-white);
+    }
+
+    .step-arrow {
+      color: var(--atlas-border);
+    }
+
+    /* --------------------------------------------------------------------------
+       STAGE CARDS
+       -------------------------------------------------------------------------- */
+    .stage-card {
+      background: var(--atlas-white);
+      border: 1px solid var(--atlas-border);
+      border-radius: 24px;
+      padding: 48px;
+      margin-bottom: 40px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+      box-shadow: var(--atlas-card-shadow);
+      position: relative;
+    }
+
+    .stage-card.featured {
+      border: 2px solid var(--atlas-blue);
+    }
+
+    .featured-badge {
+      position: absolute;
+      top: -14px;
+      right: 32px;
+      background: var(--atlas-blue);
+      color: var(--atlas-white);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 16px;
+      border-radius: 100px;
+    }
+
+    .stage-header h3 {
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .stage-tagline {
+      font-size: 15px;
+      color: var(--atlas-blue);
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .stage-description {
+      font-size: 15px;
+      color: var(--atlas-text-muted);
+      margin-bottom: 24px;
+    }
+
+    .feature-group-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--atlas-text-muted);
+      margin-bottom: 12px;
+    }
+
+    .feature-list {
+      list-style: none;
+      margin-bottom: 24px;
+    }
+
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .feature-icon {
+      color: var(--atlas-blue);
+      font-weight: 800;
+    }
+
+    .credit-pill {
+      display: inline-block;
+      background: #F1F5F9;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--atlas-text-main);
+      margin-bottom: 24px;
+    }
+
+    .credit-pill span {
+      color: var(--atlas-blue);
+      font-weight: 800;
+    }
+
+    /* Buttons */
+    .btn-primary, .btn-secondary {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 100px;
+      font-size: 14px;
+      font-weight: 700;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--atlas-blue);
+      color: var(--atlas-white);
+    }
+
+    .btn-primary:hover {
+      background: var(--atlas-blue-hover);
+    }
+
+    .btn-secondary {
+      background: var(--atlas-soft-blue);
+      color: var(--atlas-blue);
+    }
+
+    .btn-secondary:hover {
+      background: #E0F2FE;
+    }
+
+    /* Visual Previews */
+    .visual-preview-box {
+      background: #F8FAFC;
+      border: 1px solid var(--atlas-border);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .dashboard-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--atlas-border);
+      padding-bottom: 12px;
+    }
+
+    .dash-title {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .dash-status {
+      font-size: 11px;
+      background: #DCFCE7;
+      color: #15803D;
+      padding: 2px 8px;
+      border-radius: 100px;
+      font-weight: 700;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .metric-card {
+      background: var(--atlas-white);
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid var(--atlas-border);
+    }
+
+    .metric-val {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--atlas-blue);
+    }
+
+    .metric-lbl {
+      font-size: 12px;
+      color: var(--atlas-text-muted);
+    }
+
+    .metric-trend {
+      font-size: 11px;
+      color: var(--atlas-accent-green);
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    /* Timeline Story Visual */
+    .story-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .story-item {
+      display: flex;
+      gap: 12px;
+      font-size: 12px;
+      background: var(--atlas-white);
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--atlas-border);
+    }
+
+    .story-time {
+      font-weight: 700;
+      color: var(--atlas-blue);
+      min-width: 40px;
+    }
+
+    .story-content {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .story-content span {
+      color: var(--atlas-text-muted);
+    }
+
+    /* --------------------------------------------------------------------------
+       CREDIT SYSTEM EXPLORER
+       -------------------------------------------------------------------------- */
+    .credit-system-section {
+      background: var(--atlas-white);
+      border: 1px solid var(--atlas-border);
+      border-radius: 24px;
+      padding: 48px;
+      margin-bottom: 60px;
+      box-shadow: var(--atlas-card-shadow);
+    }
+
+    .credit-system-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .credit-rule-box {
+      background: var(--atlas-soft-blue);
+      border-left: 4px solid var(--atlas-blue);
+      padding: 16px;
+      border-radius: 0 8px 8px 0;
+      font-size: 13px;
+      color: var(--atlas-text-main);
+      line-height: 1.5;
+    }
+
+    .credit-allocator {
+      background: #F8FAFC;
+      border: 1px solid var(--atlas-border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .allocator-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .allocator-title {
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .allocator-balance {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--atlas-blue);
+      background: var(--atlas-soft-blue);
+      padding: 4px 12px;
+      border-radius: 100px;
+    }
+
+    .allocator-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .addon-item {
+      background: var(--atlas-white);
+      border: 1px solid var(--atlas-border);
+      padding: 14px;
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .addon-item:hover {
+      border-color: var(--atlas-blue);
+    }
+
+    .addon-item.selected {
+      border: 2px solid var(--atlas-blue);
+      background: var(--atlas-soft-blue);
+    }
+
+    .addon-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .addon-info strong {
+      font-size: 13px;
+    }
+
+    .addon-info span {
+      font-size: 11px;
+      color: var(--atlas-text-muted);
+    }
+
+    .addon-cost {
+      text-align: right;
+    }
+
+    .addon-credits {
+      display: block;
+      font-weight: 800;
+      font-size: 13px;
+      color: var(--atlas-blue);
+    }
+
+    .addon-omr {
+      font-size: 10px;
+      color: var(--atlas-text-muted);
+    }
+
+    /* --------------------------------------------------------------------------
+       MATRIX TABLE
+       -------------------------------------------------------------------------- */
+    .matrix-section {
+      margin-bottom: 80px;
+    }
+
+    .matrix-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      background: var(--atlas-white);
+      border-radius: 16px;
+      border: 1px solid var(--atlas-border);
+      overflow: hidden;
+      box-shadow: var(--atlas-card-shadow);
+    }
+
+    .matrix-table th, .matrix-table td {
+      padding: 18px 24px;
+      text-align: left;
+      font-size: 14px;
+      border-bottom: 1px solid var(--atlas-border);
+    }
+
+    .matrix-table th {
+      background: #F8FAFC;
+      font-weight: 700;
+      color: var(--atlas-text-main);
+    }
+
+    .matrix-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .check-icon {
+      color: var(--atlas-blue);
+      font-weight: 800;
+    }
+
+    /* --------------------------------------------------------------------------
+       FINAL CALL TO ACTION
+       -------------------------------------------------------------------------- */
+    .final-cta {
+      background: linear-gradient(135deg, #0A66C2 0%, #084E96 100%);
+      border-radius: 24px;
+      padding: 80px 40px;
+      text-align: center;
+      color: var(--atlas-white);
+      box-shadow: 0 20px 40px rgba(10, 102, 194, 0.2);
+    }
+
+    .final-cta h2 {
+      font-size: 40px;
+      font-weight: 800;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .final-cta p {
+      font-size: 18px;
+      color: rgba(255, 255, 255, 0.85);
+      max-width: 600px;
+      margin: 0 auto 36px auto;
+    }
+
+    .final-cta .btn-primary {
+      background: var(--atlas-white);
+      color: var(--atlas-blue);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+    }
+
+    .final-cta .btn-primary:hover {
+      background: var(--atlas-soft-blue);
+      color: var(--atlas-blue-hover);
+    }
+
+    /* --------------------------------------------------------------------------
+       ANIMATION & RESPONSIVENESS
+       -------------------------------------------------------------------------- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 992px) {
+      .stage-card, .credit-system-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        padding: 32px;
+      }
+      .hero-title {
+        font-size: 38px;
+      }
+      .progression-bar {
+        flex-direction: column;
+        gap: 8px;
+      }
+      .progression-step {
+        width: 100%;
+      }
+      .step-arrow {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==========================================================================
+       NAVBAR (Atlas Standard Specification)
+       ========================================================================== -->
+  <nav class="atlas-nav">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand">
+        <div class="brand-mark">A</div>
+        <div class="brand-titles">
+          <span class="brand-name">Atlas AI</span>
+          <span class="brand-sub">Healthcare Intelligence Platform</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="our-story.html">Our Story</a></li>
+        <li><a href="packages.html" class="active">Packages</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ==========================================================================
+       HERO SECTION
+       ========================================================================== -->
+  <header class="section-wrap hero-section reveal">
+    <div class="tag-badge">Healthcare Infrastructure</div>
+    <h1 class="hero-title">Atlas grows with the way you care.</h1>
+    <p class="hero-subtitle">
+      From a 24/7 digital front door to a fully connected operational layer, Atlas adapts to the scale, flow, and unique requirements of your clinic.
+    </p>
+
+    <!-- Visual Journey Bar -->
+    <div class="progression-bar">
+      <a href="#stage1" class="progression-step active">
+        <span class="step-num">1</span>
+        <span class="step-label">Presence</span>
+      </a>
+      <span class="step-arrow">→</span>
+      <a href="#stage2" class="progression-step">
+        <span class="step-num">2</span>
+        <span class="step-label">Connection</span>
+      </a>
+      <span class="step-arrow">→</span>
+      <a href="#stage3" class="progression-step">
+        <span class="step-num">3</span>
+        <span class="step-label">Operations</span>
+      </a>
+      <span class="step-arrow">→</span>
+      <a href="#stage4" class="progression-step">
+        <span class="step-num">4</span>
+        <span class="step-label">Flexibility</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="section-wrap" style="padding-top: 0;">
+
+    <!-- ==========================================================================
+         STAGE 1: ATLAS WEBSITE (PRESENCE)
+         ========================================================================== -->
+    <section id="stage1" class="stage-card reveal">
+      <div class="stage-info">
+        <div class="tag-badge">Stage 1 — Digital Front Door</div>
+        <div class="stage-header">
+          <h3>Package 1 — Atlas Website</h3>
+          <p class="stage-tagline">Begin your clinic's digital journey.</p>
+        </div>
+        <p class="stage-description">
+          Integrates directly into your existing clinic website, ensuring every patient who discovers your practice receives immediate, 24/7 intelligent guidance.
+        </p>
+
+        <div class="feature-group-title">Included Capabilities</div>
+        <ul class="feature-list">
+          <li><span class="feature-icon">✓</span> Unlimited 24/7 website patient messaging</li>
+          <li><span class="feature-icon">✓</span> Emergency keyword detection & automated triage routing</li>
+          <li><span class="feature-icon">✓</span> Support for up to 7 doctor profiles & specialties</li>
+          <li><span class="feature-icon">✓</span> Essential clinic analytics (enquiry trends, peak times)</li>
+        </ul>
+
+        <div class="credit-pill">
+          Included Capacity: <span>20 Credits / Month</span>
+        </div>
+
+        <div>
+          <a href="contact.html" class="btn-secondary">Explore about Atlas Website →</a>
+        </div>
+      </div>
+
+      <div class="visual-preview-box">
+        <div class="dashboard-header">
+          <span class="dash-title">Website Front Door Status</span>
+          <span class="dash-status">Active 24/7</span>
+        </div>
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-val">100%</div>
+            <div class="metric-lbl">Response Rate</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">&lt; 3s</div>
+            <div class="metric-lbl">Instant Triage</div>
+          </div>
+        </div>
+        <div style="background: white; padding: 12px; border-radius: 8px; font-size: 12px; border: 1px solid var(--atlas-border);">
+          <strong>Patient Enquiries Tracked:</strong> General Medicine, Cardiology Availability, Off-Hours Booking Requests.
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         STAGE 2: ATLAS CONNECT (HERO PACKAGE)
+         ========================================================================== -->
+    <section id="stage2" class="stage-card featured reveal">
+      <div class="featured-badge">Hero Package — Recommended</div>
+      <div class="stage-info">
+        <div class="tag-badge">Stage 2 — Multi-Channel Connection</div>
+        <div class="stage-header">
+          <h3>Package 2 — Atlas Connect</h3>
+          <p class="stage-tagline">Meet patients where they already communicate.</p>
+        </div>
+        <p class="stage-description">
+          Expands Atlas beyond your website directly into WhatsApp. Patients interact effortlessly, while Atlas maintains cross-channel history and continuity.
+        </p>
+
+        <div class="feature-group-title">Included Capabilities</div>
+        <ul class="feature-list">
+          <li><span class="feature-icon">✓</span> Everything in Website + Unlimited WhatsApp messaging</li>
+          <li><span class="feature-icon">✓</span> Cross-channel patient history & unified conversation timeline</li>
+          <li><span class="feature-icon">✓</span> Support for up to 20 doctor profiles & multi-locations</li>
+          <li><span class="feature-icon">✓</span> Automated WhatsApp reminders & follow-up sequences</li>
+          <li><span class="feature-icon">✓</span> Business & Demand Intelligence Dashboard</li>
+        </ul>
+
+        <div class="credit-pill">
+          Included Capacity: <span>50 Credits / Month</span>
+        </div>
+
+        <div>
+          <a href="contact.html" class="btn-primary">Enquire about Atlas Connect →</a>
+        </div>
+      </div>
+
+      <!-- Business Value / Storytelling Visual -->
+      <div class="visual-preview-box">
+        <div class="dashboard-header">
+          <span class="dash-title">Continuous Connection Story</span>
+          <span class="dash-status" style="background:#E0F2FE; color:#0A66C2;">WhatsApp Linked</span>
+        </div>
+        
+        <div class="story-timeline">
+          <div class="story-item">
+            <div class="story-time">19:00</div>
+            <div class="story-content">
+              <strong>Reception Closes</strong>
+              <span>Physical doors close for the evening.</span>
+            </div>
+          </div>
+          <div class="story-item">
+            <div class="story-time">21:14</div>
+            <div class="story-content">
+              <strong>Patient Enquiry via WhatsApp</strong>
+              <span>"Do you have an opening for Dr. Salim tomorrow?"</span>
+            </div>
+          </div>
+          <div class="story-item">
+            <div class="story-time">21:17</div>
+            <div class="story-content">
+              <strong>Atlas Confirms & Coordinates</strong>
+              <span>Details verified; appointment request captured.</span>
+            </div>
+          </div>
+          <div class="story-item">
+            <div class="story-time">08:00</div>
+            <div class="story-content">
+              <strong>Staff Arrive</strong>
+              <span>Patient is pre-registered in morning schedule.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         STAGE 3: ATLAS OPERATIONS (INFRASTRUCTURE)
+         ========================================================================== -->
+    <section id="stage3" class="stage-card reveal">
+      <div class="stage-info">
+        <div class="tag-badge">Stage 3 — Operational Infrastructure</div>
+        <div class="stage-header">
+          <h3>Package 3 — Atlas Operations</h3>
+          <p class="stage-tagline">Make Atlas part of your internal clinic operations.</p>
+        </div>
+        <p class="stage-description">
+          Transforms Atlas into internal healthcare infrastructure. Equips reception, clinical coordinators, and management with unified communication and deep operational intelligence.
+        </p>
+
+        <div class="feature-group-title">Included Capabilities</div>
+        <ul class="feature-list">
+          <li><span class="feature-icon">✓</span> Everything in Connect + Unified Staff Inbox & Context Notes</li>
+          <li><span class="feature-icon">✓</span> Multi-language intelligence (Arabic, English, and more)</li>
+          <li><span class="feature-icon">✓</span> Support for up to 50 doctor profiles & shift management</li>
+          <li><span class="feature-icon">✓</span> Deep EHR/EMR calendar link & record synchronization</li>
+          <li><span class="feature-icon">✓</span> Advanced Operational Intelligence & Staff Workload Analytics</li>
+        </ul>
+
+        <div class="credit-pill">
+          Included Capacity: <span>100 Credits / Month</span>
+        </div>
+
+        <div>
+          <a href="contact.html" class="btn-secondary">Enquire about Atlas Operations →</a>
+        </div>
+      </div>
+
+      <div class="visual-preview-box">
+        <div class="dashboard-header">
+          <span class="dash-title">Operational Intelligence Preview</span>
+          <span class="dash-status">EHR Synchronized</span>
+        </div>
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-val">84%</div>
+            <div class="metric-lbl">Resolution Rate</div>
+            <div class="metric-trend">↑ 12% vs last mo</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">1.4m</div>
+            <div class="metric-lbl">Staff Time Saved</div>
+            <div class="metric-trend">High ROI</div>
+          </div>
+        </div>
+        <div style="background: white; padding: 12px; border-radius: 8px; font-size: 12px; border: 1px solid var(--atlas-border);">
+          <strong>Staff Inbox Preview:</strong> 14 active patient context threads automatically tagged and triaged for clinical team.
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         STAGE 4: ATLAS FLEX (ADAPTATION)
+         ========================================================================== -->
+    <section id="stage4" class="stage-card reveal">
+      <div class="stage-info">
+        <div class="tag-badge">Stage 4 — Custom Adaptation</div>
+        <div class="stage-header">
+          <h3>Package 4 — Atlas Flex</h3>
+          <p class="stage-tagline">Atlas, built around your organization.</p>
+        </div>
+        <p class="stage-description">
+          Designed specifically for hospital networks, large medical groups, and multi-brand healthcare entities with custom compliance, complex workflows, and custom IT ecosystems.
+        </p>
+
+        <div class="feature-group-title">Included Capabilities</div>
+        <ul class="feature-list">
+          <li><span class="feature-icon">✓</span> Unlimited Doctors, Locations, & Brands</li>
+          <li><span class="feature-icon">✓</span> Custom integrations with bespoke clinical software</li>
+          <li><span class="feature-icon">✓</span> Dedicated compliance architecture & sovereign data hosting</li>
+          <li><span class="feature-icon">✓</span> 24/7 Priority technical team & dedicated account direction</li>
+        </ul>
+
+        <div class="credit-pill">
+          Capacity: <span>Custom Tailored</span>
+        </div>
+
+        <div>
+          <a href="contact.html" class="btn-secondary">Discuss Atlas Flex →</a>
+        </div>
+      </div>
+
+      <div class="visual-preview-box" style="justify-content: center; text-align: center; background: #FAF5FF; border-color: #E9D5FF;">
+        <div style="font-size: 32px; margin-bottom: 8px;">🏛️</div>
+        <h4 style="font-size: 16px; font-weight: 800; color: #581C87;">Enterprise Infrastructure</h4>
+        <p style="font-size: 12px; color: #7E22CE; max-width: 240px; margin: 0 auto;">
+          Standard Atlas capabilities end here. Your custom organizational requirements begin.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         INTERACTIVE CREDIT SYSTEM EXPLORER
+         ========================================================================== -->
+    <section class="credit-system-section reveal">
+      <div class="credit-system-grid">
+        <div>
+          <div class="tag-badge">Extensibility Framework</div>
+          <h2 style="font-size: 36px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 16px;">
+            Your package is the foundation.<br>Credits make it yours.
+          </h2>
+          <p style="font-size: 15px; color: var(--atlas-text-muted); line-height: 1.7; margin-bottom: 24px;">
+            Every Atlas package comes with a monthly allocation of credits. Use them to tailor, scale, and add specific capabilities to your setup as your practice grows.
+          </p>
+
+          <div class="credit-rule-box">
+            <strong>Important Architectural Rule:</strong><br>
+            Credits are used to extend and customize your active package tier. Credits cannot bypass upgrading package tiers (e.g., Package 1 cannot use credits to unlock full WhatsApp infrastructure).
+          </div>
+        </div>
+
+        <!-- Interactive Allocator Widget -->
+        <div class="credit-allocator">
+          <div class="allocator-header">
+            <span class="allocator-title">Package 2 Credit Allocator</span>
+            <span class="allocator-balance" id="creditBalance">50 / 50 CR</span>
+          </div>
+
+          <div class="allocator-list">
+            <div class="addon-item" onclick="toggleAddon(this, 3)">
+              <div class="addon-info">
+                <strong>+ Extra Doctor Profile</strong>
+                <span>Expand physician roster capacity</span>
+              </div>
+              <div class="addon-cost">
+                <span class="addon-credits">3 CR</span>
+                <span class="addon-omr">Independently priced</span>
+              </div>
+            </div>
+
+            <div class="addon-item" onclick="toggleAddon(this, 5)">
+              <div class="addon-info">
+                <strong>+ Advanced Analytics Pack</strong>
+                <span>Deeper patient trend forecasting</span>
+              </div>
+              <div class="addon-cost">
+                <span class="addon-credits">5 CR</span>
+                <span class="addon-omr">Independently priced</span>
+              </div>
+            </div>
+
+            <div class="addon-item" onclick="toggleAddon(this, 4)">
+              <div class="addon-info">
+                <strong>+ Multi-Language Engine</strong>
+                <span>Additional regional dialect support</span>
+              </div>
+              <div class="addon-cost">
+                <span class="addon-credits">4 CR</span>
+                <span class="addon-omr">Independently priced</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="font-size: 11px; color: var(--atlas-text-muted); text-align: center;">
+            Note: Credits represent allocation capacity. Each feature has its own independent commercial value.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         PACKAGE COMPARISON MATRIX
+         ========================================================================== -->
+    <section class="matrix-section reveal">
+      <div style="text-align: center; margin-bottom: 40px;">
+        <div class="tag-badge">System Overview</div>
+        <h2 style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em;">Capability Progression Matrix</h2>
+      </div>
+
+      <table class="matrix-table">
+        <thead>
+          <tr>
+            <th>Capability</th>
+            <th>Website</th>
+            <th>Connect</th>
+            <th>Operations</th>
+            <th>Flex</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Website Front Door</strong></td>
+            <td><span class="check-icon">✓</span></td>
+            <td><span class="check-icon">✓</span></td>
+            <td><span class="check-icon">✓</span></td>
+            <td><span class="check-icon">✓</span></td>
+          </tr>
+          <tr>
+            <td><strong>WhatsApp Integration</strong></td>
+            <td>—</td>
+            <td><span class="check-icon">✓</span></td>
+            <td><span class="check-icon">✓</span></td>
+            <td><span class="check-icon">✓</span></td>
+          </tr>
+          <tr>
+            <td><strong>Analytics & Intelligence</strong></td>
+            <td>Essential</td>
+            <td>Business</td>
+            <td>Operational</td>
+            <td>Custom KPIs</td>
+          </tr>
+          <tr>
+            <td><strong>Staff Communication Tools</strong></td>
+            <td>—</td>
+            <td>Basic</td>
+            <td>Advanced Unified</td>
+            <td>Bespoke</td>
+          </tr>
+          <tr>
+            <td><strong>EHR / EMR Linkage</strong></td>
+            <td>—</td>
+            <td>—</td>
+            <td><span class="check-icon">✓</span> Deep</td>
+            <td>Custom API</td>
+          </tr>
+          <tr>
+            <td><strong>Roster Capacity</strong></td>
+            <td>Up to 7 Doctors</td>
+            <td>Up to 20 Doctors</td>
+            <td>Up to 50 Doctors</td>
+            <td>Unlimited</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ==========================================================================
+         FINAL CONSULTATIVE CALL TO ACTION
+         ========================================================================== -->
+    <section class="final-cta reveal">
+      <h2>Let's build the right Atlas for your clinic.</h2>
+      <p>Tell us how your clinic works. We'll show you exactly where Atlas fits into your care journey.</p>
+      <a href="contact.html" class="btn-primary">Enquire about Atlas →</a>
+    </section>
+
+  </main>
+
+  <footer style="text-align: center; padding: 48px 0; font-size: 13px; color: var(--atlas-text-muted); border-top: 1px solid var(--atlas-border);">
+    &copy; 2026 Atlas AI. Healthcare Infrastructure & Connection System. All rights reserved.
+  </footer>
+
+  <!-- ==========================================================================
+       JAVASCRIPT INTERACTIVITY & ANIMATION
+       ========================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Reveal on scroll logic
+      const reveals = document.querySelectorAll('.reveal');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+          }
+        });
+      }, { threshold: 0.1 });
+
+      reveals.forEach(el => observer.observe(el));
+    });
+
+    // Credit Allocator Logic
+    let totalCredits = 50;
+    let usedCredits = 0;
+
+    function toggleAddon(element, cost) {
+      if (element.classList.contains('selected')) {
+        element.classList.remove('selected');
+        usedCredits -= cost;
+      } else {
+        if (usedCredits + cost <= totalCredits) {
+          element.classList.add('selected');
+          usedCredits += cost;
+        } else {
+          alert('You have reached the maximum credit capacity for Package 2.');
+        }
+      }
+
+      const remaining = totalCredits - usedCredits;
+      document.getElementById('creditBalance').innerText = `${remaining} / ${totalCredits} CR`;
+    }
+  </script>
+</body>
+</html>

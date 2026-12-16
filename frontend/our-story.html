@@ -1,0 +1,2003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Story — Atlas AI</title>
+  <style>
+    /* ==========================================================================
+       ATLAS AI - CORE SYSTEM STYLES & SCOPED RESET
+       ========================================================================== */
+    :root {
+      --atlas-navy: #0A1628;
+      --atlas-navy-deep: #050C1A;
+      --atlas-slate: #1E293B;
+      --atlas-blue: #0066FF;
+      --atlas-blue-hover: #0052CC;
+      --atlas-blue-soft: #EFF6FF;
+      --atlas-sky: #38BDF8;
+      --atlas-cyan: #06B6D4;
+      --atlas-cyan-soft: #E0F2FE;
+      --atlas-emerald: #10B981;
+      --atlas-amber: #F59E0B;
+      --atlas-rose: #EF4444;
+      --atlas-bg: #FFFFFF;
+      --atlas-bg-alt: #F8FAFC;
+      --atlas-border: #E2E8F0;
+      --atlas-border-blue: #CBD5E1;
+      --atlas-text-main: #0F172A;
+      --atlas-text-muted: #64748B;
+      --atlas-text-light: #94A3B8;
+      --atlas-radius-sm: 8px;
+      --atlas-radius-md: 16px;
+      --atlas-radius-lg: 24px;
+      --atlas-shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.03);
+      --atlas-shadow-md: 0 12px 32px rgba(0, 102, 255, 0.08);
+      --atlas-shadow-lg: 0 24px 48px rgba(10, 22, 40, 0.12);
+      --atlas-font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: var(--atlas-font);
+      background-color: var(--atlas-bg);
+      color: var(--atlas-text-main);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      overflow-x: hidden;
+      background: #FFFFFF;
+    }
+
+    /* ==========================================================================
+       1. LOCKED NAVBAR
+       ========================================================================== */
+    .atlas-nav-wrapper {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--atlas-border);
+      width: 100%;
+    }
+
+    .atlas-nav {
+      max-width: 1280px;
+      margin: 0 auto;
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 32px;
+    }
+
+    .atlas-brand {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+    }
+
+    .atlas-brand-title {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--atlas-navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .atlas-brand-title span.dot {
+      width: 8px;
+      height: 8px;
+      background-color: var(--atlas-blue);
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .atlas-brand-tagline {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--atlas-text-muted);
+      font-weight: 600;
+      margin-top: -2px;
+    }
+
+    .atlas-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .atlas-nav-links a {
+      text-decoration: none;
+      color: var(--atlas-text-muted);
+      font-weight: 500;
+      font-size: 15px;
+      transition: color 0.2s ease;
+    }
+
+    .atlas-nav-links a:hover,
+    .atlas-nav-links a.active {
+      color: var(--atlas-blue);
+    }
+
+    .atlas-nav-links a.active {
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       REUSABLE UTILITIES & TYPOGRAPHY
+       ========================================================================== */
+    .section-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 120px 32px;
+      position: relative;
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 100px;
+      background: var(--atlas-blue-soft);
+      border: 1px solid var(--atlas-cyan-soft);
+      color: var(--atlas-blue);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      margin-bottom: 24px;
+    }
+
+    .badge-pill .pulse-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--atlas-blue);
+      box-shadow: 0 0 0 0 rgba(0, 102, 255, 0.4);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(0, 102, 255, 0.4); }
+      70% { box-shadow: 0 0 0 8px rgba(0, 102, 255, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(0, 102, 255, 0); }
+    }
+
+    .headline-lg {
+      font-size: 52px;
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: var(--atlas-navy);
+      margin-bottom: 20px;
+    }
+
+    .headline-md {
+      font-size: 38px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--atlas-navy);
+      margin-bottom: 16px;
+    }
+
+    .sub-headline {
+      font-size: 19px;
+      line-height: 1.6;
+      color: var(--atlas-text-muted);
+      max-width: 680px;
+      font-weight: 400;
+    }
+
+    .center-text {
+      text-align: center;
+    }
+
+    .center-text .sub-headline {
+      margin: 0 auto;
+    }
+
+    .story-card {
+      background: var(--atlas-bg);
+      border: 1px solid var(--atlas-border);
+      border-radius: var(--atlas-radius-lg);
+      box-shadow: var(--atlas-shadow-sm);
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .story-card:hover {
+      border-color: #CBD5E1;
+      box-shadow: var(--atlas-shadow-md);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       SECTION 1: HERO STORY OPENING
+       ========================================================================== */
+    .hero-section {
+      padding: 100px 32px 80px;
+      text-align: center;
+      background: radial-gradient(100% 100% at 50% 0%, rgba(224, 242, 254, 0.5) 0%, rgba(255, 255, 255, 0) 100%);
+    }
+
+    .hero-display-title {
+      font-size: 64px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.08;
+      color: var(--atlas-navy);
+      max-width: 900px;
+      margin: 0 auto 24px;
+    }
+
+    .hero-display-title span.highlight {
+      background: linear-gradient(135deg, var(--atlas-blue) 0%, var(--atlas-cyan) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      font-size: 21px;
+      color: var(--atlas-text-muted);
+      max-width: 720px;
+      margin: 0 auto 48px;
+      line-height: 1.6;
+    }
+
+    .hero-graphic-stage {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: var(--atlas-bg);
+      border: 1px solid var(--atlas-border);
+      border-radius: var(--atlas-radius-lg);
+      padding: 40px;
+      box-shadow: var(--atlas-shadow-md);
+      position: relative;
+    }
+
+    .hero-graphic-grid {
+      display: grid;
+      grid-template-columns: 1fr 120px 1fr;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .node-box {
+      background: var(--atlas-bg-alt);
+      border: 1px solid var(--atlas-border);
+      padding: 24px;
+      border-radius: var(--atlas-radius-md);
+      text-align: left;
+    }
+
+    .node-box-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .node-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--atlas-blue-soft);
+      color: var(--atlas-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .node-title {
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--atlas-navy);
+    }
+
+    .node-desc {
+      font-size: 13px;
+      color: var(--atlas-text-muted);
+    }
+
+    .connector-stream {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .connector-line {
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--atlas-border), var(--atlas-blue), var(--atlas-border));
+      position: relative;
+      overflow: hidden;
+    }
+
+    .connector-line::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -50%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, var(--atlas-cyan), transparent);
+      animation: streamLine 2.5s infinite linear;
+    }
+
+    @keyframes streamLine {
+      0% { left: -50%; }
+      100% { left: 150%; }
+    }
+
+    .atlas-core-badge {
+      background: var(--atlas-navy);
+      color: #FFF;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      margin: 12px 0;
+      box-shadow: var(--atlas-shadow-sm);
+    }
+
+    /* ==========================================================================
+       SECTION 2: THE HEALTHCARE PROVIDER & THE GAP
+       ========================================================================== */
+    .gap-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+      margin-top: 48px;
+    }
+
+    .gap-visual {
+      position: relative;
+      padding: 32px;
+      background: linear-gradient(180deg, #F8FAFC 0%, #EFF6FF 100%);
+      border-radius: var(--atlas-radius-lg);
+      border: 1px solid var(--atlas-border);
+    }
+
+    .clinic-doors-visual {
+      background: #FFF;
+      border: 1px solid var(--atlas-border);
+      border-radius: var(--atlas-radius-md);
+      padding: 24px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .status-tag {
+      padding: 4px 12px;
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .status-tag.in-clinic {
+      background: #E0F2FE;
+      color: #0369A1;
+    }
+
+    .void-zone {
+      border: 2px dashed #CBD5E1;
+      border-radius: var(--atlas-radius-md);
+      padding: 28px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.6);
+    }
+
+    .void-text {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--atlas-text-muted);
+    }
+
+    /* ==========================================================================
+       SECTION 3: CLINIC DAY SIMULATION / ATLAS IN ACTION STUDIO
+       ========================================================================== */
+    .sim-studio-card {
+      background: #0A1628;
+      color: #FFFFFF;
+      border-radius: var(--atlas-radius-lg);
+      border: 1px solid #1E293B;
+      box-shadow: 0 20px 50px rgba(10, 22, 40, 0.25);
+      padding: 36px;
+      margin-top: 40px;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.8s ease, border-color 0.8s ease;
+    }
+
+    .sim-studio-card.closed-mode {
+      background: #050C1A;
+      border-color: #1E3A8A;
+    }
+
+    .sim-control-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 24px;
+      margin-bottom: 28px;
+    }
+
+    .sim-control-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .sim-play-container {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .sim-play-btn {
+      background: var(--atlas-blue);
+      color: #FFFFFF;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 100px;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .sim-play-btn:hover {
+      background: var(--atlas-blue-hover);
+      transform: scale(1.02);
+    }
+
+    .sim-phase-badge {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 100px;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--atlas-sky);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .sim-timeline-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .sim-timeline-ticks {
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .tick-btn {
+      background: transparent;
+      border: none;
+      color: #64748B;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 4px;
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+
+    .tick-btn:hover,
+    .tick-btn.active {
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .sim-slider {
+      width: 100%;
+      height: 6px;
+      -webkit-appearance: none;
+      appearance: none;
+      background: #1E293B;
+      border-radius: 100px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .sim-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--atlas-blue);
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 0 12px rgba(0, 102, 255, 0.6);
+      cursor: pointer;
+      transition: transform 0.1s ease;
+    }
+
+    .sim-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+
+    .sim-telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .telemetry-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--atlas-radius-md);
+      padding: 16px;
+      transition: all 0.3s ease;
+    }
+
+    .telemetry-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #94A3B8;
+      margin-bottom: 6px;
+    }
+
+    .telemetry-val {
+      font-size: 15px;
+      font-weight: 700;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .telemetry-val::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--atlas-emerald);
+      display: inline-block;
+    }
+
+    .telemetry-val.open::before { background: var(--atlas-emerald); }
+    .telemetry-val.closing::before { background: var(--atlas-amber); }
+    .telemetry-val.closed::before { background: #64748B; }
+
+    .telemetry-val.available::before { background: var(--atlas-emerald); }
+    .telemetry-val.busy::before { background: var(--atlas-amber); }
+    .telemetry-val.offline::before { background: #64748B; }
+
+    .telemetry-val.supporting::before { background: var(--atlas-sky); }
+    .telemetry-val.active-mode::before { background: var(--atlas-blue); box-shadow: 0 0 8px var(--atlas-blue); }
+
+    .sim-stage {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--atlas-radius-md);
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 32px;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+
+    .sim-flow-architecture {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: relative;
+    }
+
+    .flow-node {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--atlas-radius-sm);
+      padding: 14px 16px;
+      transition: all 0.4s ease;
+    }
+
+    .flow-node.dimmed {
+      opacity: 0.35;
+      border-color: rgba(255, 255, 255, 0.05);
+    }
+
+    .flow-node.highlighted {
+      background: rgba(0, 102, 255, 0.15);
+      border-color: var(--atlas-blue);
+      box-shadow: 0 0 20px rgba(0, 102, 255, 0.2);
+    }
+
+    .node-badge {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #94A3B8;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .node-badge.atlas-badge { color: var(--atlas-sky); }
+    .node-badge.provider-badge { color: var(--atlas-emerald); }
+
+    .node-state {
+      font-size: 13px;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+
+    .flow-connector {
+      height: 16px;
+      width: 2px;
+      background: rgba(255, 255, 255, 0.15);
+      margin: -8px 0 -8px 24px;
+      position: relative;
+      transition: all 0.4s ease;
+    }
+
+    .flow-connector.active-stream {
+      background: var(--atlas-blue);
+      box-shadow: 0 0 8px var(--atlas-blue);
+    }
+
+    .sim-display-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .sim-status-banner {
+      font-size: 15px;
+      font-weight: 600;
+      color: #E2E8F0;
+      background: rgba(255, 255, 255, 0.05);
+      border-left: 3px solid var(--atlas-blue);
+      padding: 12px 16px;
+      border-radius: 0 var(--atlas-radius-sm) var(--atlas-radius-sm) 0;
+      transition: all 0.3s ease;
+    }
+
+    .sim-interaction-stream {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 140px;
+      justify-content: center;
+    }
+
+    .request-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--atlas-radius-sm);
+      padding: 14px 18px;
+      animation: fadeInCard 0.4s ease forwards;
+    }
+
+    @keyframes fadeInCard {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #94A3B8;
+      margin-bottom: 6px;
+    }
+
+    .card-text {
+      font-size: 13px;
+      color: #F8FAFC;
+      font-weight: 500;
+    }
+
+    .card-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--atlas-sky);
+      background: rgba(56, 189, 248, 0.1);
+      padding: 3px 10px;
+      border-radius: 100px;
+    }
+
+    .sim-metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: var(--atlas-radius-md);
+      padding: 20px;
+      text-align: center;
+    }
+
+    .metric-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .m-val {
+      font-size: 26px;
+      font-weight: 800;
+      color: #FFFFFF;
+      letter-spacing: -0.02em;
+    }
+
+    .m-val.highlight { color: var(--atlas-sky); }
+
+    .m-lbl {
+      font-size: 12px;
+      color: #94A3B8;
+      margin-top: 2px;
+    }
+
+    .sim-bottom-note {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #94A3B8;
+      font-style: italic;
+    }
+
+    /* ==========================================================================
+       SECTION 5: DIGITAL VS IN-CLINIC CARE ROUTING
+       ========================================================================== */
+    .triage-box {
+      margin-top: 48px;
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 32px;
+    }
+
+    .triage-menu {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .triage-option {
+      padding: 18px 20px;
+      border-radius: var(--atlas-radius-md);
+      border: 1px solid var(--atlas-border);
+      background: var(--atlas-bg);
+      text-align: left;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--atlas-navy);
+      transition: all 0.2s ease;
+    }
+
+    .triage-option:hover,
+    .triage-option.active {
+      border-color: var(--atlas-blue);
+      background: var(--atlas-blue-soft);
+      color: var(--atlas-blue);
+    }
+
+    .triage-result-card {
+      background: var(--atlas-bg-alt);
+      border: 1px solid var(--atlas-border);
+      border-radius: var(--atlas-radius-md);
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .route-path {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .route-step {
+      padding: 12px 20px;
+      border-radius: var(--atlas-radius-sm);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .route-step.digital {
+      background: var(--atlas-cyan-soft);
+      color: #0891B2;
+    }
+
+    .route-step.clinic {
+      background: #E0E7FF;
+      color: #4338CA;
+    }
+
+    .route-step.emergency {
+      background: #FEE2E2;
+      color: var(--atlas-rose);
+    }
+
+    /* ==========================================================================
+       SECTION 6: CONTINUITY & PATIENT JOURNEY TIMELINE
+       ========================================================================== */
+    .journey-timeline {
+      position: relative;
+      margin-top: 60px;
+      padding-left: 32px;
+    }
+
+    .journey-timeline::before {
+      content: '';
+      position: absolute;
+      left: 7px;
+      top: 10px;
+      bottom: 10px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--atlas-blue), var(--atlas-cyan), var(--atlas-border));
+    }
+
+    .journey-node {
+      position: relative;
+      margin-bottom: 40px;
+      padding-left: 28px;
+    }
+
+    .journey-node::before {
+      content: '';
+      position: absolute;
+      left: -32px;
+      top: 6px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #FFF;
+      border: 3px solid var(--atlas-blue);
+    }
+
+    .journey-node-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--atlas-navy);
+      margin-bottom: 6px;
+    }
+
+    .journey-node-body {
+      font-size: 15px;
+      color: var(--atlas-text-muted);
+      background: var(--atlas-bg);
+      border: 1px solid var(--atlas-border);
+      border-radius: var(--atlas-radius-md);
+      padding: 20px;
+      max-width: 680px;
+      margin-top: 10px;
+    }
+
+    /* ==========================================================================
+       SECTION 7 & 8: BUSINESS VALUE & SMALL CLINIC SCALE
+       ========================================================================== */
+    .scale-comparison-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-top: 48px;
+    }
+
+    .scale-card {
+      border: 1px solid var(--atlas-border);
+      border-radius: var(--atlas-radius-lg);
+      padding: 36px;
+      background: var(--atlas-bg);
+    }
+
+    .scale-card.featured {
+      border-color: var(--atlas-blue);
+      box-shadow: var(--atlas-shadow-md);
+      background: linear-gradient(180deg, #FFFFFF 0%, #F0F9FF 100%);
+    }
+
+    .scale-card-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--atlas-navy);
+    }
+
+    .metric-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .metric-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 15px;
+      color: var(--atlas-text-muted);
+    }
+
+    .metric-item strong {
+      color: var(--atlas-navy);
+    }
+
+    .check-icon {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #DEF7EC;
+      color: #03543F;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    /* ==========================================================================
+       SECTION 9: SUPPORTING PEOPLE, NEVER REPLACING
+       ========================================================================== */
+    .ecosystem-stage {
+      margin-top: 48px;
+      background: var(--atlas-bg-alt);
+      border: 1px solid var(--atlas-border);
+      border-radius: var(--atlas-radius-lg);
+      padding: 60px 32px;
+      text-align: center;
+      position: relative;
+    }
+
+    .roles-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      max-width: 900px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .role-card {
+      background: #FFF;
+      border: 1px solid var(--atlas-border);
+      border-radius: var(--atlas-radius-md);
+      padding: 24px 16px;
+      box-shadow: var(--atlas-shadow-sm);
+    }
+
+    .role-title {
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--atlas-navy);
+      margin-top: 8px;
+    }
+
+    .role-action {
+      font-size: 12px;
+      color: var(--atlas-text-muted);
+      margin-top: 4px;
+    }
+
+    .atlas-support-shield {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      right: 20px;
+      bottom: 20px;
+      border: 2px dashed var(--atlas-blue);
+      border-radius: calc(var(--atlas-radius-lg) - 8px);
+      pointer-events: none;
+      opacity: 0.4;
+    }
+
+    .shield-label {
+      position: absolute;
+      bottom: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--atlas-blue);
+      color: #FFF;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 4px 16px;
+      border-radius: 100px;
+      text-transform: uppercase;
+    }
+
+    /* ==========================================================================
+       SECTION 10: PURPOSE & FINAL EMOTIONAL STATEMENT
+       ========================================================================== */
+    .purpose-hero {
+      background: linear-gradient(135deg, var(--atlas-navy) 0%, #030811 100%);
+      color: #FFF;
+      border-radius: var(--atlas-radius-lg);
+      padding: 80px 48px;
+      text-align: center;
+      margin-top: 48px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .purpose-hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at center, rgba(0, 102, 255, 0.15) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .purpose-title {
+      font-size: 44px;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      max-width: 800px;
+      margin: 0 auto 24px;
+    }
+
+    .purpose-body {
+      font-size: 19px;
+      color: #94A3B8;
+      max-width: 640px;
+      margin: 0 auto 40px;
+      line-height: 1.6;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--atlas-blue);
+      color: #FFF;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 16px;
+      padding: 16px 36px;
+      border-radius: 100px;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--atlas-blue-hover);
+      transform: translateY(-2px);
+    }
+
+    .footer-story-note {
+      text-align: center;
+      padding: 60px 0;
+      color: var(--atlas-text-light);
+      font-size: 14px;
+      border-top: 1px solid var(--atlas-border);
+      margin-top: 80px;
+    }
+
+    @media (max-width: 992px) {
+      .hero-display-title { font-size: 44px; }
+      .headline-lg { font-size: 38px; }
+      .headline-md { font-size: 30px; }
+      .hero-graphic-grid { grid-template-columns: 1fr; }
+      .gap-grid { grid-template-columns: 1fr; }
+      .sim-telemetry-grid { grid-template-columns: repeat(2, 1fr); }
+      .sim-stage { grid-template-columns: 1fr; }
+      .sim-metrics-strip { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+      .triage-box { grid-template-columns: 1fr; }
+      .scale-comparison-grid { grid-template-columns: 1fr; }
+      .roles-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .atlas-nav { padding: 0 16px; }
+      .atlas-nav-links { gap: 16px; font-size: 13px; }
+      .section-container { padding: 60px 20px; }
+      .hero-display-title { font-size: 32px; }
+      .sim-studio-card { padding: 20px; }
+      .sim-telemetry-grid { grid-template-columns: 1fr; }
+      .sim-metrics-strip { grid-template-columns: repeat(2, 1fr); }
+      .purpose-hero { padding: 48px 20px; }
+      .roles-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==========================================================================
+       1. LOCKED NAVBAR
+       ========================================================================== -->
+  <div class="atlas-nav-wrapper">
+    <nav class="atlas-nav">
+      <a href="index.html" class="atlas-brand">
+        <div class="atlas-brand-title">Atlas AI<span class="dot"></span></div>
+        <div class="atlas-brand-tagline">Healthcare Infrastructure</div>
+      </a>
+      <ul class="atlas-nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="ourstory.html" class="active">Our Story</a></li>
+        <li><a href="packages.html">Packages</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <main>
+
+    <!-- ==========================================================================
+         SECTION 1: HERO STORY OPENING
+         ========================================================================== -->
+    <section class="hero-section">
+      <div class="badge-pill">
+        <span class="pulse-dot"></span>
+        The Atlas AI Philosophy
+      </div>
+      <h1 class="hero-display-title">
+        They care for the patient in person.<br>
+        <span class="highlight">We help care for the connection digitally.</span>
+      </h1>
+      <p class="hero-sub">
+        Healthcare isn't confined to four walls. We build the digital layer that keeps providers and patients connected—before, between, and beyond clinic visits.
+      </p>
+
+      <div class="hero-graphic-stage reveal">
+        <div class="hero-graphic-grid">
+          <div class="node-box">
+            <div class="node-box-header">
+              <div class="node-icon">P</div>
+              <div>
+                <div class="node-title">The Patient</div>
+                <div class="node-desc">Needs care, answers & continuous reassurance</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="connector-stream">
+            <span class="atlas-core-badge">ATLAS LAYER</span>
+            <div class="connector-line"></div>
+          </div>
+
+          <div class="node-box">
+            <div class="node-box-header">
+              <div class="node-icon" style="background:#E0F2FE; color:#0284C7;">H</div>
+              <div>
+                <div class="node-title">Healthcare Provider</div>
+                <div class="node-desc">Delivers clinical diagnosis, care & treatment</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         SECTION 2: THE HEALTHCARE PROVIDER & THE GAP
+         ========================================================================== -->
+    <section class="section-container">
+      <div class="center-text reveal">
+        <div class="badge-pill">The Challenge</div>
+        <h2 class="headline-lg">Healthcare doesn't stop at the clinic door.</h2>
+        <p class="sub-headline">
+          Providers devote their days to healing. But when the appointment ends and the doors close, patients step back into their everyday lives with questions, concerns, and follow-up needs.
+        </p>
+      </div>
+
+      <div class="gap-grid reveal">
+        <div class="story-card gap-visual">
+          <div class="clinic-doors-visual">
+            <div>
+              <strong style="color:var(--atlas-navy); display:block;">In-Clinic Care</strong>
+              <span style="font-size:13px; color:var(--atlas-text-muted);">09:00 AM – 05:00 PM</span>
+            </div>
+            <span class="status-tag in-clinic">Physical Presence</span>
+          </div>
+          <div class="void-zone">
+            <div class="void-text">The After-Hours Gap</div>
+            <p style="font-size:12px; color:var(--atlas-text-light); margin-top:4px;">Unanswered queries, delayed bookings & fragmented context</p>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="headline-md">Where relationships fall through the cracks.</h3>
+          <p class="sub-headline" style="font-size:16px;">
+            Traditional clinic models leave an immense operational void outside physical operating hours. Receptionists are overloaded, phones go unanswered after 6 PM, and patients are left searching for direction when they need it most.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         SECTION 3: CLINIC DAY SIMULATION (ATLAS IN ACTION)
+         ========================================================================== -->
+    <section class="section-container" style="padding-top:0;">
+      <div class="center-text reveal">
+        <h2 class="headline-lg" style="margin-bottom: 8px;">A clinic has hours. Patients don't.</h2>
+        <p class="sub-headline">See how Atlas keeps the connection moving throughout the day.</p>
+      </div>
+
+      <div class="sim-studio-card reveal" id="atlas-sim-studio">
+        <!-- Studio Header & Timeline Control -->
+        <div class="sim-control-bar">
+          <div class="sim-control-top">
+            <div class="sim-play-container">
+              <button id="sim-play-btn" class="sim-play-btn" aria-label="Play simulation">
+                <span id="play-btn-icon">▶</span>
+                <span id="play-btn-text">AUTO PLAY</span>
+              </button>
+            </div>
+            <div class="sim-phase-badge" id="sim-phase-tag">PHASE: OPENING</div>
+          </div>
+
+          <div class="sim-timeline-wrapper">
+            <div class="sim-timeline-ticks">
+              <button class="tick-btn active" data-time="8">08:00</button>
+              <button class="tick-btn" data-time="10">10:00</button>
+              <button class="tick-btn" data-time="12">12:00</button>
+              <button class="tick-btn" data-time="14">14:00</button>
+              <button class="tick-btn" data-time="16">16:00</button>
+              <button class="tick-btn" data-time="17.5">17:30</button>
+              <button class="tick-btn" data-time="18">18:00</button>
+              <button class="tick-btn" data-time="21">21:00</button>
+              <button class="tick-btn" data-time="23">23:00</button>
+            </div>
+            <input type="range" id="sim-time-slider" min="8" max="23" step="0.5" value="8" class="sim-slider" aria-label="Clinic day timeline scrubber">
+          </div>
+        </div>
+
+        <!-- 4 Live System Indicators (Telemetry) -->
+        <div class="sim-telemetry-grid">
+          <div class="telemetry-card">
+            <div class="telemetry-label">Clinic Doors</div>
+            <div class="telemetry-val open" id="tel-doors">OPEN (08:00)</div>
+          </div>
+          <div class="telemetry-card">
+            <div class="telemetry-label">Staff Status</div>
+            <div class="telemetry-val available" id="tel-staff">Available</div>
+          </div>
+          <div class="telemetry-card">
+            <div class="telemetry-label">Atlas Engine</div>
+            <div class="telemetry-val supporting" id="tel-atlas">Supporting</div>
+          </div>
+          <div class="telemetry-card">
+            <div class="telemetry-label">Appointment Capture</div>
+            <div class="telemetry-val" id="tel-capture">0 Captured</div>
+          </div>
+        </div>
+
+        <!-- Central Visual Experience Stage -->
+        <div class="sim-stage">
+          <!-- Flow Architecture Nodes -->
+          <div class="sim-flow-architecture">
+            <div class="flow-node highlighted" id="node-patient">
+              <div class="node-badge">PATIENT DEMAND</div>
+              <div class="node-state" id="patient-node-state">Active Inquiries</div>
+            </div>
+
+            <div class="flow-connector active-stream" id="conn-p-a"></div>
+
+            <div class="flow-node highlighted" id="node-atlas">
+              <div class="node-badge atlas-badge">ATLAS DIGITAL LAYER</div>
+              <div class="node-state" id="atlas-node-state">Active Triage & Routing</div>
+            </div>
+
+            <div class="flow-connector active-stream" id="conn-a-p"></div>
+
+            <div class="flow-node highlighted" id="node-provider">
+              <div class="node-badge provider-badge">CLINICAL PRACTICE</div>
+              <div class="node-state" id="provider-node-state">In-Person Care</div>
+            </div>
+          </div>
+
+          <!-- Dynamic Display Stream -->
+          <div class="sim-display-panel">
+            <div class="sim-status-banner" id="sim-banner">
+              Staff lead care. Atlas handles the digital flow around it.
+            </div>
+
+            <div class="sim-interaction-stream" id="sim-stream">
+              <!-- Dynamically populated via JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Metrics Dashboard Strip -->
+        <div class="sim-metrics-strip">
+          <div class="metric-col">
+            <span class="m-val" id="m-requests">+4</span>
+            <span class="m-lbl">Patient Requests</span>
+          </div>
+          <div class="metric-col">
+            <span class="m-val highlight" id="m-captured">0</span>
+            <span class="m-lbl">Appointments Captured</span>
+          </div>
+          <div class="metric-col">
+            <span class="m-val" id="m-load">-15%</span>
+            <span class="m-lbl">Reception Load</span>
+          </div>
+          <div class="metric-col">
+            <span class="m-val" id="m-afterhours">0</span>
+            <span class="m-lbl">After-hours Requests</span>
+          </div>
+        </div>
+
+        <!-- Bottom Business Insight -->
+        <div class="sim-bottom-note">
+          When the clinic can't answer, Atlas can still capture the opportunity.
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         SECTION 5: DIGITAL VS IN-CLINIC CARE ROUTING
+         ========================================================================== -->
+    <section class="section-container">
+      <div class="center-text reveal">
+        <div class="badge-pill">Intelligent Triage</div>
+        <h2 class="headline-lg">Not every question needs a clinic visit.<br>Not every problem belongs online.</h2>
+        <p class="sub-headline">
+          Atlas intelligently evaluates patient inquiries to route them toward the safest, most efficient next step.
+        </p>
+      </div>
+
+      <div class="triage-box reveal">
+        <div class="triage-menu">
+          <button class="triage-option active" onclick="updateTriage('info')">
+            "What are your pre-lab fasting guidelines?"
+          </button>
+          <button class="triage-option" onclick="updateTriage('booking')">
+            "I need to see a dermatologist for a new rash."
+          </button>
+          <button class="triage-option" onclick="updateTriage('emergency')">
+            "I have severe chest pain and dizziness."
+          </button>
+        </div>
+
+        <div class="triage-result-card" id="triage-result">
+          <span style="font-size:12px; font-weight:700; color:var(--atlas-cyan); text-transform:uppercase;">Identified Intent: General Guidance</span>
+          <h3 style="font-size:20px; font-weight:700; color:var(--atlas-navy); margin:8px 0;">Digital Information Handling</h3>
+          <p style="font-size:14px; color:var(--atlas-text-muted);">Atlas provides verified preparation details instantly, reducing phone call volume for clinic reception.</p>
+          <div class="route-path">
+            <span class="route-step digital">DIGITAL RESPONSE</span>
+            <span style="color:var(--atlas-text-light);">→</span>
+            <span style="font-size:13px; color:var(--atlas-text-muted);">Instant Guidance Sent</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         SECTION 6: CONTINUITY & PATIENT JOURNEY TIMELINE
+         ========================================================================== -->
+    <section class="section-container">
+      <div class="center-text reveal">
+        <div class="badge-pill">Patient Journey</div>
+        <h2 class="headline-lg">End-to-End Continuity</h2>
+        <p class="sub-headline">
+          How Atlas seamlessly bridges initial contact, in-person clinical care, and long-term recovery.
+        </p>
+      </div>
+
+      <div class="journey-timeline reveal">
+        <div class="journey-node">
+          <div class="journey-node-title">1. Initial Digital Touchpoint</div>
+          <div class="journey-node-body">
+            Patient reaches out via web or messaging at 10 PM. Atlas answers immediate questions, verifies insurance coverage, and captures preliminary symptoms.
+          </div>
+        </div>
+
+        <div class="journey-node">
+          <div class="journey-node-title">2. In-Clinic Care Hand-off</div>
+          <div class="journey-node-body">
+            When the patient arrives, clinical staff access pre-triaged intake summaries. Doctors deliver focused, high-touch personal care without administrative delays.
+          </div>
+        </div>
+
+        <div class="journey-node">
+          <div class="journey-node-title">3. Post-Care Sync & Follow-up</div>
+          <div class="journey-node-body">
+            After treatment, Atlas proactively sends discharge instructions, gathers recovery feedback, and schedules follow-up check-ins as needed.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         SECTION 7 & 8: BUSINESS VALUE & SMALL CLINIC SCALE
+         ========================================================================== -->
+    <section class="section-container">
+      <div class="center-text reveal">
+        <div class="badge-pill">Operational Scale</div>
+        <h2 class="headline-lg">Enterprise power for independent clinics.</h2>
+        <p class="sub-headline">
+          Give single practices and small health groups the digital infrastructure of major hospital networks.
+        </p>
+      </div>
+
+      <div class="scale-comparison-grid reveal">
+        <div class="scale-card">
+          <div class="scale-card-title">Traditional Practice</div>
+          <p style="font-size:14px; color:var(--atlas-text-muted);">Manual admin load with limited operating capacity.</p>
+          <ul class="metric-list">
+            <li class="metric-item"><strong>Hours:</strong> Limited to 8-hour staff availability</li>
+            <li class="metric-item"><strong>Response Time:</strong> Hours or next business day</li>
+            <li class="metric-item"><strong>Staff Fatigue:</strong> High receptionist churn and burnout</li>
+          </ul>
+        </div>
+
+        <div class="scale-card featured">
+          <div class="scale-card-title">Atlas-Powered Clinic</div>
+          <p style="font-size:14px; color:var(--atlas-text-muted);">Modernized digital layer operating continuously.</p>
+          <ul class="metric-list">
+            <li class="metric-item">
+              <span class="check-icon">✓</span>
+              <span><strong>Hours:</strong> 24/7 automated digital presence</span>
+            </li>
+            <li class="metric-item">
+              <span class="check-icon">✓</span>
+              <span><strong>Response Time:</strong> Immediate instantaneous triage</span>
+            </li>
+            <li class="metric-item">
+              <span class="check-icon">✓</span>
+              <span><strong>Efficiency:</strong> Reduced phone volume, focused clinical staff</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         SECTION 9: SUPPORTING PEOPLE, NEVER REPLACING
+         ========================================================================== -->
+    <section class="section-container">
+      <div class="center-text reveal">
+        <div class="badge-pill">Human-Centric AI</div>
+        <h2 class="headline-lg">Amplifying caregivers, not replacing them.</h2>
+        <p class="sub-headline">
+          Atlas handles repetitive routing so healthcare personnel can focus on empathy, diagnosis, and direct healing.
+        </p>
+      </div>
+
+      <div class="ecosystem-stage reveal">
+        <div class="atlas-support-shield">
+          <span class="shield-label">Atlas Digital Layer</span>
+        </div>
+        <div class="roles-grid">
+          <div class="role-card">
+            <strong style="color:var(--atlas-blue); font-size:20px;">🩺</strong>
+            <div class="role-title">Physicians</div>
+            <div class="role-action">Focus on care, not admin tasks</div>
+          </div>
+          <div class="role-card">
+            <strong style="color:var(--atlas-blue); font-size:20px;">📋</strong>
+            <div class="role-title">Front Desk</div>
+            <div class="role-action">Freed from repetitive call backlogs</div>
+          </div>
+          <div class="role-card">
+            <strong style="color:var(--atlas-blue); font-size:20px;">💬</strong>
+            <div class="role-title">Coordinators</div>
+            <div class="role-action">Streamlined patient hand-offs</div>
+          </div>
+          <div class="role-card">
+            <strong style="color:var(--atlas-blue); font-size:20px;">❤️</strong>
+            <div class="role-title">Patients</div>
+            <div class="role-action">Reassured anytime, anywhere</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         SECTION 10: PURPOSE & FINAL EMOTIONAL STATEMENT
+         ========================================================================== -->
+<section class="section-container">
+      <div class="purpose-hero reveal">
+        <h2 class="purpose-title">Ready to strengthen your patient connection?</h2>
+        <p class="purpose-body">
+          Join forward-thinking medical practices using Atlas AI to build seamless, continuous healthcare journeys.
+        </p>
+        <a href="contact.html" class="btn-primary">
+          Connect With Our Team
+          <span>→</span>
+        </a>
+      </div>
+    
+
+      <footer class="footer-story-note">
+        &copy; 2026 Atlas AI. Healthcare Infrastructure & Connection System. All rights reserved.
+      </footer>
+    </section>
+
+  </main>
+
+  <!-- ==========================================================================
+       INTERACTIVE SCRIPTS
+       ========================================================================== -->
+  <script>
+    /* ==========================================================================
+       CLINIC DAY SIMULATION ENGINE WITH HIGH VARIETY INQUIRY POOL
+       ========================================================================== */
+    document.addEventListener('DOMContentLoaded', () => {
+      const slider = document.getElementById('sim-time-slider');
+      const playBtn = document.getElementById('sim-play-btn');
+      const playIcon = document.getElementById('play-btn-icon');
+      const playText = document.getElementById('play-btn-text');
+      const tickBtns = document.querySelectorAll('.tick-btn');
+      const studioCard = document.getElementById('atlas-sim-studio');
+
+      // Telemetry elements
+      const telDoors = document.getElementById('tel-doors');
+      const telStaff = document.getElementById('tel-staff');
+      const telAtlas = document.getElementById('tel-atlas');
+      const telCapture = document.getElementById('tel-capture');
+      const phaseTag = document.getElementById('sim-phase-tag');
+
+      // Flow nodes
+      const nodePatient = document.getElementById('node-patient');
+      const nodeAtlas = document.getElementById('node-atlas');
+      const nodeProvider = document.getElementById('node-provider');
+      const connPA = document.getElementById('conn-p-a');
+      const connAP = document.getElementById('conn-a-p');
+
+      const patientStateText = document.getElementById('patient-node-state');
+      const atlasStateText = document.getElementById('atlas-node-state');
+      const providerStateText = document.getElementById('provider-node-state');
+
+      // Stream & Metrics
+      const banner = document.getElementById('sim-banner');
+      const stream = document.getElementById('sim-stream');
+      const mRequests = document.getElementById('m-requests');
+      const mCaptured = document.getElementById('m-captured');
+      const mLoad = document.getElementById('m-load');
+      const mAfterHours = document.getElementById('m-afterhours');
+
+      let isPlaying = false;
+      let timer = null;
+
+      /* ENRICHED CONTINUOUS PATIENT INQUIRY POOL (Every 0.5 step has distinct cards) */
+      const inquiryPool = {
+        8.0: [
+          { meta: '08:00 AM — Morning Check-in', text: '“Checking Dr. Chen’s availability for next Tuesday.”', action: 'Atlas: Availability verified & response dispatched' },
+          { meta: '08:05 AM — Lab Inquiry', text: '“What fasting guidelines do I need for my 9 AM blood draw?”', action: 'Atlas: Fasting protocol sent via SMS' }
+        ],
+        8.5: [
+          { meta: '08:30 AM — Reschedule Request', text: '“I need to move my 10 AM appointment with Dr. Patel to tomorrow.”', action: 'Atlas: Slot freed & reschedule link sent' },
+          { meta: '08:32 AM — Insurance Check', text: '“Do you accept BlueCross Select insurance for new patients?”', action: 'Atlas: Insurance coverage verified' }
+        ],
+        9.0: [
+          { meta: '09:00 AM — Prescription Line', text: '“Need a refill on my blood pressure medication before noon.”', action: 'Atlas: Refill order logged into EHR pharmacy queue' },
+          { meta: '09:12 AM — Specialist Query', text: '“Is Dr. Vance taking new cardiology referrals this month?”', action: 'Atlas: Referral criteria & portal link sent' }
+        ],
+        9.5: [
+          { meta: '09:30 AM — Direct Message', text: '“Can I drop off my physical medical records prior to my visit?”', action: 'Atlas: Reception drop-off protocol provided' }
+        ],
+        10.0: [
+          { meta: '10:00 AM — Pre-Visit Intake', text: '“Where do I fill out my digital new patient intake forms?”', action: 'Atlas: Secure pre-visit intake link dispatched' }
+        ],
+        10.5: [
+          { meta: '10:30 AM — Procedure Check', text: '“How long does a routine abdominal ultrasound take?”', action: 'Atlas: Procedure timeline & preparation guide sent' }
+        ],
+        11.0: [
+          { meta: '11:00 AM — Peak Inbound Stream', text: '“Need urgent dermatologist consultation for allergic flare-up.”', action: 'Atlas: Triage complete → Queued for specialist review' },
+          { meta: '11:05 AM — Wayfinding Query', text: '“Which building entrance should I use for radiology?”', action: 'Atlas: Interactive facility map link sent' }
+        ],
+        11.5: [
+          { meta: '11:30 AM — Same-day Request', text: '“Are there any cancellations for a flu symptom visit today?”', action: 'Atlas: Same-day slot offered & reserved' }
+        ],
+        12.0: [
+          { meta: '12:00 PM — Peak Hours Rush', text: '“Reception line is busy—can someone call me back about my invoice?”', action: 'Atlas: Request absorbed & phone queue bypassed' },
+          { meta: '12:15 PM — Online Billing', text: '“How do I pay my co-pay invoice online?”', action: 'Atlas: Secure payment portal link sent' }
+        ],
+        12.5: [
+          { meta: '12:30 PM — Test Results', text: '“Are my blood work results ready from Monday’s visit?”', action: 'Atlas: Status checked → Patient portal notification sent' }
+        ],
+        13.0: [
+          { meta: '01:00 PM — Telehealth Query', text: '“Is Dr. Ahmed available for a video follow-up today?”', action: 'Atlas: Telehealth eligibility confirmed & link sent' }
+        ],
+        13.5: [
+          { meta: '01:30 PM — Vaccine Inquiry', text: '“Do you offer travel immunizations for international travel?”', action: 'Atlas: Vaccine inventory & booking options shared' }
+        ],
+        14.0: [
+          { meta: '02:00 PM — Pharmacy Follow-up', text: '“Checking if my prescription was transmitted to Walgreens.”', action: 'Atlas: E-Prescription transmission status verified' }
+        ],
+        14.5: [
+          { meta: '02:30 PM — Post-Procedure Question', text: '“My surgical incision looks slightly red—should I come in?”', action: 'Atlas: Secure photo intake portal sent to care team' }
+        ],
+        15.0: [
+          { meta: '03:00 PM — Family Member Booking', text: '“Booking a mobility-assisted consultation for my elderly mother.”', action: 'Atlas: Assisted booking flow & wheelchair notes saved' }
+        ],
+        15.5: [
+          { meta: '03:30 PM — Authorization Status', text: '“Has my MRI authorization been approved by insurance?”', action: 'Atlas: Prior authorization status retrieved' }
+        ],
+        16.0: [
+          { meta: '04:00 PM — Late Afternoon Check', text: '“What time does the blood draw lab close today?”', action: 'Atlas: Lab operating hours & last walk-in time sent' }
+        ],
+        16.5: [
+          { meta: '04:30 PM — Sick Child Inquiry', text: '“My toddler has a 100.4F fever. Any pediatrician slots before 6 PM?”', action: 'Atlas: Urgent slot assigned & nurse staff alerted' }
+        ],
+        17.0: [
+          { meta: '05:00 PM — Closing Rush', text: '“I am stuck in traffic—will Dr. Miller still see me at 5:15 PM?”', action: 'Atlas: Late arrival grace period communicated' }
+        ],
+        17.5: [
+          { meta: '05:30 PM — Transition Period', text: '“Can I request my medical records for a specialist transfer?”', action: 'Atlas: HIPAA authorization form dispatched digitally' }
+        ],
+        18.0: [
+          { meta: '06:00 PM — Clinic Closed Shift', text: '“Clinic phone line says closed—I need an appointment for tomorrow 9 AM.”', action: 'Atlas: Appointment Captured & Synced to EHR' },
+          { meta: '06:15 PM — Post-Op Care', text: '“Had minor surgery today. Is mild swelling expected tonight?”', action: 'Atlas: Post-op care sheet sent + On-call escalation ready' }
+        ],
+        18.5: [
+          { meta: '06:30 PM — Returning Patient', text: '“I lost my printed post-visit instructions for physical therapy.”', action: 'Atlas: Digital care plan resent instantly to patient email' }
+        ],
+        19.0: [
+          { meta: '07:00 PM — Evening Booking', text: '“Looking for a routine annual wellness checkup next month.”', action: 'Atlas: Slot options presented & confirmed' }
+        ],
+        19.5: [
+          { meta: '07:30 PM — Medication Timing', text: '“Should I take my prescribed antibiotic with evening food?”', action: 'Atlas: Standard pharmacy advisory verified' }
+        ],
+        20.0: [
+          { meta: '08:00 PM — Night Intake', text: '“Need an ear infection checkup slot for my daughter tomorrow.”', action: 'Atlas: Slot reserved for 08:30 AM arrival' }
+        ],
+        20.5: [
+          { meta: '08:30 PM — Coverage Verification', text: '“Does your practice accept Cigna PPO plans?”', action: 'Atlas: Coverage guidelines & copay estimate sent' }
+        ],
+        21.0: [
+          { meta: '09:00 PM — Returning After-Hours', text: '“I visited Dr. Ahmed last week. Checking follow-up lab details.”', action: 'Atlas: Context recognized → Clinical message queued for provider' },
+          { meta: '09:15 PM — Emergency Alert Triage', text: '“I am experiencing sudden acute chest tightness.”', action: 'Atlas: HIGH RISK TRIGGER → Immediate ER / 911 direction' }
+        ],
+        21.5: [
+          { meta: '09:30 PM — Symptom Checklist', text: '“Woke up with severe sore throat. Can I see a doctor at 8 AM?”', action: 'Atlas: Pre-intake completed & morning slot held' }
+        ],
+        22.0: [
+          { meta: '10:00 PM — Portal Access', text: '“Where can I securely view my recent lab report?”', action: 'Atlas: Patient Portal credentials reset link sent' }
+        ],
+        22.5: [
+          { meta: '10:30 PM — Pre-Procedure Prep', text: '“What should I bring for my endoscopy consultation tomorrow?”', action: 'Atlas: Arrival checklist & ID guidelines dispatched' }
+        ],
+        23.0: [
+          { meta: '11:00 PM — Overnight Capture', text: '“Looking to schedule a pediatric checkup for next Friday.”', action: 'Atlas: Appointment Captured while clinic sleeps' },
+          { meta: '11:20 PM — Late Night Guidance', text: '“Are walk-in appointments available tomorrow morning?”', action: 'Atlas: Walk-in hours & priority check-in protocol provided' }
+        ]
+      };
+
+      function getPhaseData(time) {
+        if (time < 11) {
+          return {
+            phase: 'OPENING',
+            doorsText: `OPEN (${formatTime(time)})`,
+            doorsClass: 'open',
+            staffText: 'Available',
+            staffClass: 'available',
+            atlasText: 'Supporting',
+            atlasClass: 'supporting',
+            captureVal: Math.floor((time - 8) * 1.5),
+            banner: 'Staff lead care. Atlas handles the digital flow around it.',
+            requests: `+${Math.floor((time - 7) * 2)}`,
+            captured: `${Math.floor((time - 8) * 1.5)}`,
+            load: '-15%',
+            afterHours: '0',
+            closedMode: false,
+            providerDimmed: false
+          };
+        } else if (time < 16) {
+          return {
+            phase: 'PEAK HOURS',
+            doorsText: `OPEN (${formatTime(time)})`,
+            doorsClass: 'open',
+            staffText: 'High Demand',
+            staffClass: 'busy',
+            atlasText: 'Active Support',
+            atlasClass: 'active-mode',
+            captureVal: Math.floor(4 + (time - 11) * 0.8),
+            banner: 'Demand rising. Reception busy. Atlas absorbing surrounding digital volume.',
+            requests: `+${Math.floor(10 + (time - 11) * 3)}`,
+            captured: `${Math.floor(4 + (time - 11) * 0.8)}`,
+            load: '-42%',
+            afterHours: '0',
+            closedMode: false,
+            providerDimmed: false
+          };
+        } else if (time < 18) {
+          return {
+            phase: 'CLOSING APPROACHES',
+            doorsText: `CLOSING SOON (${formatTime(time)})`,
+            doorsClass: 'closing',
+            staffText: 'Wrapping Up',
+            staffClass: 'busy',
+            atlasText: 'Taking Over Flow',
+            atlasClass: 'active-mode',
+            captureVal: Math.floor(8 + (time - 16) * 1.5),
+            banner: 'Doors closing. Digital flow continues seamlessly.',
+            requests: `+${Math.floor(25 + (time - 16) * 4)}`,
+            captured: `${Math.floor(8 + (time - 16) * 1.5)}`,
+            load: '-35%',
+            afterHours: '1',
+            closedMode: false,
+            providerDimmed: false
+          };
+        } else if (time < 20) {
+          return {
+            phase: 'CLINIC CLOSED',
+            doorsText: `CLOSED (${formatTime(time)})`,
+            doorsClass: 'closed',
+            staffText: 'Offline',
+            staffClass: 'offline',
+            atlasText: 'Active Digital Layer',
+            atlasClass: 'active-mode',
+            captureVal: Math.floor(11 + (time - 18) * 2),
+            banner: 'The clinic is closed. The relationship isn’t.',
+            requests: `+${Math.floor(33 + (time - 18) * 5)}`,
+            captured: `${Math.floor(11 + (time - 18) * 2)}`,
+            load: '-100%',
+            afterHours: `${Math.floor(3 + (time - 18) * 2)}`,
+            closedMode: true,
+            providerDimmed: true
+          };
+        } else if (time < 22) {
+          return {
+            phase: 'AFTER HOURS',
+            doorsText: `CLOSED (${formatTime(time)})`,
+            doorsClass: 'closed',
+            staffText: 'Offline',
+            staffClass: 'offline',
+            atlasText: 'Continuous Triage',
+            atlasClass: 'active-mode',
+            captureVal: Math.floor(15 + (time - 20) * 1.5),
+            banner: 'Context recognized. Next step identified. Provider remains in control.',
+            requests: `+${Math.floor(43 + (time - 20) * 4)}`,
+            captured: `${Math.floor(15 + (time - 20) * 1.5)}`,
+            load: '-100%',
+            afterHours: `${Math.floor(7 + (time - 20) * 3)}`,
+            closedMode: true,
+            providerDimmed: true
+          };
+        } else {
+          return {
+            phase: 'QUIET HOURS',
+            doorsText: `CLOSED (${formatTime(time)})`,
+            doorsClass: 'closed',
+            staffText: 'Offline',
+            staffClass: 'offline',
+            atlasText: 'Monitoring',
+            atlasClass: 'supporting',
+            captureVal: Math.floor(18 + (time - 22) * 1),
+            banner: 'Late night continuity. Patients are never met with silence.',
+            requests: `+${Math.floor(51 + (time - 22) * 2)}`,
+            captured: `${Math.floor(18 + (time - 22) * 1)}`,
+            load: '-100%',
+            afterHours: `${Math.floor(13 + (time - 22) * 2)}`,
+            closedMode: true,
+            providerDimmed: true
+          };
+        }
+      }
+
+      function formatTime(val) {
+        const hrs = Math.floor(val);
+        const mins = val % 1 !== 0 ? '30' : '00';
+        const formattedHrs = hrs < 10 ? `0${hrs}` : hrs;
+        return `${formattedHrs}:${mins}`;
+      }
+
+      function updateUI(timeVal) {
+        const data = getPhaseData(parseFloat(timeVal));
+
+        // Update Slider Ticks Active state
+        tickBtns.forEach(btn => {
+          const btnTime = parseFloat(btn.getAttribute('data-time'));
+          if (Math.abs(btnTime - timeVal) < 0.3) {
+            btn.classList.add('active');
+          } else {
+            btn.classList.remove('active');
+          }
+        });
+
+        // Telemetry Update
+        phaseTag.textContent = `PHASE: ${data.phase}`;
+        telDoors.textContent = data.doorsText;
+        telDoors.className = `telemetry-val ${data.doorsClass}`;
+
+        telStaff.textContent = data.staffText;
+        telStaff.className = `telemetry-val ${data.staffClass}`;
+
+        telAtlas.textContent = data.atlasText;
+        telAtlas.className = `telemetry-val ${data.atlasClass}`;
+
+        telCapture.textContent = `${data.captureVal} Captured`;
+
+        // Banner & Metrics
+        banner.textContent = data.banner;
+        mRequests.textContent = data.requests;
+        mCaptured.textContent = data.captured;
+        mLoad.textContent = data.load;
+        mAfterHours.textContent = data.afterHours;
+
+        // Stage & Architecture State Transitions
+        if (data.closedMode) {
+          studioCard.classList.add('closed-mode');
+        } else {
+          studioCard.classList.remove('closed-mode');
+        }
+
+        if (data.providerDimmed) {
+          nodeProvider.classList.add('dimmed');
+          nodeProvider.classList.remove('highlighted');
+          connAP.classList.remove('active-stream');
+          providerStateText.textContent = 'Clinic Offline / Resting';
+        } else {
+          nodeProvider.classList.remove('dimmed');
+          nodeProvider.classList.add('highlighted');
+          connAP.classList.add('active-stream');
+          providerStateText.textContent = 'In-Person Care Active';
+        }
+
+        // Render Highly Varied Stream Cards
+        stream.innerHTML = '';
+        const currentCards = inquiryPool[timeVal] || inquiryPool[8.0];
+        currentCards.forEach(card => {
+          const el = document.createElement('div');
+          el.className = 'request-card';
+          el.innerHTML = `
+            <div class="card-meta">
+              <span>${card.meta}</span>
+            </div>
+            <div class="card-text">${card.text}</div>
+            <div class="card-action">✓ ${card.action}</div>
+          `;
+          stream.appendChild(el);
+        });
+      }
+
+      // Slider Handler
+      slider.addEventListener('input', (e) => {
+        updateUI(parseFloat(e.target.value));
+      });
+
+      // Ticks click handler
+      tickBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const t = parseFloat(btn.getAttribute('data-time'));
+          slider.value = t;
+          updateUI(t);
+        });
+      });
+
+      // Auto Play Controller
+      function togglePlay() {
+        if (isPlaying) {
+          clearInterval(timer);
+          isPlaying = false;
+          playIcon.textContent = '▶';
+          playText.textContent = 'AUTO PLAY';
+        } else {
+          isPlaying = true;
+          playIcon.textContent = '⏸';
+          playText.textContent = 'PAUSE';
+
+          timer = setInterval(() => {
+            let current = parseFloat(slider.value);
+            current += 0.5;
+            if (current > 23) {
+              current = 8;
+            }
+            slider.value = current;
+            updateUI(current);
+          }, 1200);
+        }
+      }
+
+      playBtn.addEventListener('click', togglePlay);
+
+      // Initial Call
+      updateUI(8);
+    });
+
+    // Interactive Triage Menu Handler
+    function updateTriage(type) {
+      const options = document.querySelectorAll('.triage-option');
+      const resultCard = document.getElementById('triage-result');
+
+      options.forEach(opt => opt.classList.remove('active'));
+
+      if (type === 'info') {
+        options[0].classList.add('active');
+        resultCard.innerHTML = `
+          <span style="font-size:12px; font-weight:700; color:var(--atlas-cyan); text-transform:uppercase;">Identified Intent: General Guidance</span>
+          <h3 style="font-size:20px; font-weight:700; color:var(--atlas-navy); margin:8px 0;">Digital Information Handling</h3>
+          <p style="font-size:14px; color:var(--atlas-text-muted);">Atlas provides verified preparation details instantly, reducing phone call volume for clinic reception.</p>
+          <div class="route-path">
+            <span class="route-step digital">DIGITAL RESPONSE</span>
+            <span style="color:var(--atlas-text-light);">→</span>
+            <span style="font-size:13px; color:var(--atlas-text-muted);">Instant Guidance Sent</span>
+          </div>
+        `;
+      } else if (type === 'booking') {
+        options[1].classList.add('active');
+        resultCard.innerHTML = `
+          <span style="font-size:12px; font-weight:700; color:var(--atlas-blue); text-transform:uppercase;">Identified Intent: Clinical Consultation</span>
+          <h3 style="font-size:20px; font-weight:700; color:var(--atlas-navy); margin:8px 0;">In-Clinic Appointment Routing</h3>
+          <p style="font-size:14px; color:var(--atlas-text-muted);">Atlas cross-references provider availability and matches patient symptoms to schedule an in-person evaluation.</p>
+          <div class="route-path">
+            <span class="route-step clinic">CLINIC VISIT</span>
+            <span style="color:var(--atlas-text-light);">→</span>
+            <span style="font-size:13px; color:var(--atlas-text-muted);">Scheduled with Specialist</span>
+          </div>
+        `;
+      } else if (type === 'emergency') {
+        options[2].classList.add('active');
+        resultCard.innerHTML = `
+          <span style="font-size:12px; font-weight:700; color:var(--atlas-rose); text-transform:uppercase;">Identified Intent: High-Risk Symptoms</span>
+          <h3 style="font-size:20px; font-weight:700; color:var(--atlas-navy); margin:8px 0;">Urgent Care & Escalation Protocol</h3>
+          <p style="font-size:14px; color:var(--atlas-text-muted);">Atlas detects urgent flags, directs the patient immediately to emergency services (911/ER), and alerts on-call staff.</p>
+          <div class="route-path">
+            <span class="route-step emergency">EMERGENCY ESCALATION</span>
+            <span style="color:var(--atlas-text-light);">→</span>
+            <span style="font-size:13px; color:var(--atlas-text-muted);">Immediate Intervention</span>
+          </div>
+        `;
+      }
+    }
+
+    // Scroll Reveal Observer
+    document.addEventListener('DOMContentLoaded', () => {
+      const reveals = document.querySelectorAll('.reveal');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+          }
+        });
+      }, { threshold: 0.1 });
+
+      reveals.forEach(el => observer.observe(el));
+    });
+  </script>
+</body>
+</html>

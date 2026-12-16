@@ -1,0 +1,1845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us — Atlas AI | Connected Healthcare Infrastructure</title>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ==========================================
+       ATLAS GLOBAL RESET & BASE STYLES
+       ========================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #FAFBFD;
+      color: #0F172A;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* ==========================================
+       STANDARD ATLAS NAVBAR (DO NOT ALTER)
+       ========================================== */
+    .atlas-navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 72px;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+    }
+
+    .atlas-nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #0B132B;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    .atlas-nav-brand .brand-icon {
+      width: 28px;
+      height: 28px;
+      background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+    }
+
+    .atlas-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .atlas-nav-links a {
+      text-decoration: none;
+      color: #475569;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .atlas-nav-links a:hover {
+      color: #0284C7;
+    }
+
+    .atlas-nav-links a.active {
+      color: #0284C7;
+      font-weight: 600;
+      position: relative;
+    }
+
+    .atlas-nav-links a.active::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background-color: #0284C7;
+      border-radius: 2px;
+    }
+
+    .atlas-nav-mobile-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+      color: #0B132B;
+    }
+
+    @media (max-width: 768px) {
+      .atlas-nav-links {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        width: 100%;
+        background: #FFFFFF;
+        flex-direction: column;
+        padding: 24px;
+        border-bottom: 1px solid #E2E8F0;
+        gap: 20px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+      }
+      .atlas-nav-links.active {
+        display: flex;
+      }
+      .atlas-nav-mobile-toggle {
+        display: block;
+      }
+    }
+
+    /* ==========================================
+       PAGE CONTAINER & SCOPED CSS (.atlas-contact-page)
+       ========================================== */
+    .atlas-contact-page {
+      padding-top: 72px; /* Navbar offset */
+      color: #0B132B;
+      background-color: #FAFBFD;
+      overflow-x: hidden;
+    }
+
+    /* Common Utility Wrappers */
+    .atlas-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .atlas-container-narrow {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Section Spacing */
+    .atlas-section {
+      padding: 96px 0;
+      position: relative;
+    }
+
+    @media (max-width: 768px) {
+      .atlas-section {
+        padding: 60px 0;
+      }
+    }
+
+    /* Typography */
+    .atlas-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      background: rgba(2, 132, 199, 0.08);
+      border: 1px solid rgba(2, 132, 199, 0.2);
+      border-radius: 100px;
+      color: #0284C7;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .atlas-eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      background-color: #0284C7;
+      border-radius: 50%;
+      display: inline-block;
+      animation: pulseDot 2s infinite ease-in-out;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+
+    .atlas-heading-lg {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 3.5rem;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      color: #0B132B;
+      margin-bottom: 20px;
+    }
+
+    .atlas-heading-md {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 2.25rem;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      color: #0B132B;
+      margin-bottom: 16px;
+    }
+
+    .atlas-subtext {
+      font-size: 1.125rem;
+      color: #475569;
+      font-weight: 400;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 768px) {
+      .atlas-heading-lg { font-size: 2.35rem; }
+      .atlas-heading-md { font-size: 1.75rem; }
+      .atlas-subtext { font-size: 1rem; }
+    }
+
+    /* Buttons */
+    .atlas-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
+      color: #FFFFFF;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 16px 32px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.25);
+      transition: all 0.25s ease;
+    }
+
+    .atlas-btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(2, 132, 199, 0.35);
+      background: linear-gradient(135deg, #0369A1 0%, #075985 100%);
+    }
+
+    .atlas-btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #FFFFFF;
+      color: #0F172A;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 14px 28px;
+      border-radius: 10px;
+      border: 1px solid #CBD5E1;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .atlas-btn-secondary:hover {
+      background: #F8FAFC;
+      border-color: #94A3B8;
+    }
+
+    /* ==========================================
+       SECTION 1: HERO SECTION
+       ========================================== */
+    .hero-section {
+      position: relative;
+      padding: 100px 0 80px 0;
+      background: radial-gradient(100% 100% at 50% 0%, rgba(224, 242, 254, 0.4) 0%, rgba(250, 251, 253, 0) 80%);
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero-bg-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.6;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .hero-content .atlas-subtext {
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    /* ==========================================
+       SECTION 2: THE POSITIONING & JOURNEY
+       ========================================== */
+    .positioning-section {
+      background: #FFFFFF;
+      border-top: 1px solid #F1F5F9;
+      border-bottom: 1px solid #F1F5F9;
+      position: relative;
+    }
+
+    .positioning-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    @media (max-width: 992px) {
+      .positioning-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+    }
+
+    /* Visual Journey Animation Container */
+    .journey-card {
+      background: #FAFBFD;
+      border: 1px solid #E2E8F0;
+      border-radius: 20px;
+      padding: 32px;
+      position: relative;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.03);
+    }
+
+    .journey-path-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      position: relative;
+    }
+
+    .journey-node {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: #FFFFFF;
+      padding: 16px 20px;
+      border-radius: 12px;
+      border: 1px solid #E2E8F0;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+      transition: all 0.3s ease;
+      position: relative;
+      z-index: 2;
+    }
+
+    .journey-node.atlas-core {
+      background: linear-gradient(135deg, #0B132B 0%, #1C2541 100%);
+      color: #FFFFFF;
+      border-color: #1C2541;
+      box-shadow: 0 8px 20px rgba(11, 19, 43, 0.15);
+    }
+
+    .node-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: rgba(2, 132, 199, 0.1);
+      color: #0284C7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .atlas-core .node-icon {
+      background: rgba(56, 189, 248, 0.2);
+      color: #38BDF8;
+    }
+
+    .node-info h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .node-info p {
+      font-size: 0.8125rem;
+      color: #64748B;
+    }
+
+    .atlas-core .node-info p {
+      color: #94A3B8;
+    }
+
+    /* Flowing Connection Lines & Floating Tags */
+    .connection-line {
+      position: absolute;
+      left: 40px;
+      top: 40px;
+      bottom: 40px;
+      width: 2px;
+      background: #E2E8F0;
+      z-index: 1;
+    }
+
+    .connection-pulse {
+      position: absolute;
+      left: -1px;
+      width: 4px;
+      height: 40px;
+      background: linear-gradient(180deg, transparent, #0284C7, transparent);
+      animation: flowPulse 3s infinite linear;
+    }
+
+    @keyframes flowPulse {
+      0% { top: 0%; opacity: 0; }
+      20% { opacity: 1; }
+      80% { opacity: 1; }
+      100% { top: 80%; opacity: 0; }
+    }
+
+    .interaction-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px dashed #E2E8F0;
+    }
+
+    .interaction-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      background: #F1F5F9;
+      color: #475569;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .interaction-tag span {
+      width: 6px;
+      height: 6px;
+      background-color: #0284C7;
+      border-radius: 50%;
+    }
+
+    /* ==========================================
+       SECTION 3 & 4: DISCOVERY FORM EXPERIENCE
+       ========================================== */
+    .form-section {
+      position: relative;
+    }
+
+    .form-wrapper {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 24px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.04);
+      overflow: hidden;
+    }
+
+    /* Progress Header */
+    .form-progress-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: #F8FAFC;
+      border-bottom: 1px solid #E2E8F0;
+    }
+
+    .progress-step-tab {
+      padding: 18px 20px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #94A3B8;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 2px solid transparent;
+      transition: all 0.3s ease;
+    }
+
+    .progress-step-tab.active {
+      color: #0284C7;
+      background: #FFFFFF;
+      border-bottom-color: #0284C7;
+    }
+
+    .progress-step-tab.completed {
+      color: #0F172A;
+    }
+
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #E2E8F0;
+      color: #64748B;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .active .step-num {
+      background: #0284C7;
+      color: #FFFFFF;
+    }
+
+    .completed .step-num {
+      background: #10B981;
+      color: #FFFFFF;
+    }
+
+    @media (max-width: 640px) {
+      .progress-step-tab span.step-title {
+        display: none;
+      }
+      .progress-step-tab {
+        justify-content: center;
+        padding: 14px;
+      }
+    }
+
+    /* Form Content Area */
+    .form-body {
+      padding: 40px;
+    }
+
+    @media (max-width: 640px) {
+      .form-body {
+        padding: 24px 16px;
+      }
+    }
+
+    .step-panel {
+      display: none;
+      animation: fadeInStep 0.35s ease forwards;
+    }
+
+    .step-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeInStep {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .form-step-heading {
+      margin-bottom: 28px;
+    }
+
+    .form-step-heading h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #0B132B;
+      margin-bottom: 6px;
+    }
+
+    .form-step-heading p {
+      font-size: 0.9375rem;
+      color: #64748B;
+    }
+
+    /* Form Controls */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 640px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-group.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .form-label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      padding: 14px 16px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      color: #0F172A;
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+      outline: none;
+    }
+
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: #0284C7;
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+    }
+
+    /* Custom Selection Chips / Cards */
+    .chip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 12px;
+    }
+
+    .chip-grid-wide {
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    }
+
+    .chip-card {
+      position: relative;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 10px;
+      padding: 12px 16px;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .chip-card input[type="radio"],
+    .chip-card input[type="checkbox"] {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .chip-card:hover {
+      background: #F1F5F9;
+      border-color: #CBD5E1;
+    }
+
+    .chip-card.selected {
+      background: rgba(2, 132, 199, 0.06);
+      border-color: #0284C7;
+      color: #0284C7;
+      font-weight: 600;
+    }
+
+    .chip-icon {
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      border: 1px solid #CBD5E1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #FFFFFF;
+      flex-shrink: 0;
+    }
+
+    .chip-card.selected .chip-icon {
+      background: #0284C7;
+      border-color: #0284C7;
+      color: #FFFFFF;
+    }
+
+    /* Emotional Center Section Styling (Step 3 integrated) */
+    .emotional-center-box {
+      background: linear-gradient(135deg, rgba(240, 249, 255, 0.6) 0%, rgba(250, 251, 253, 0.8) 100%);
+      border: 1px solid rgba(2, 132, 199, 0.15);
+      border-radius: 16px;
+      padding: 24px;
+      margin-top: 24px;
+    }
+
+    .prompt-suggestions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .prompt-pill {
+      font-size: 0.8125rem;
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      padding: 6px 12px;
+      border-radius: 100px;
+      color: #475569;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .prompt-pill:hover {
+      border-color: #0284C7;
+      color: #0284C7;
+      background: rgba(2, 132, 199, 0.04);
+    }
+
+    /* Form Footer / Navigation */
+    .form-navigation {
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid #E2E8F0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Success State */
+    .form-success-state {
+      display: none;
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .success-icon {
+      width: 72px;
+      height: 72px;
+      background: #DEF7EC;
+      color: #03543F;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px auto;
+      font-size: 2rem;
+    }
+
+    /* ==========================================
+       SECTION 5: WHAT HAPPENS NEXT
+       ========================================== */
+    .process-section {
+      background: #FAFBFD;
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      position: relative;
+      margin-top: 48px;
+    }
+
+    @media (max-width: 868px) {
+      .process-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+    }
+
+    .process-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 16px;
+      padding: 32px 28px;
+      position: relative;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .process-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    .process-num {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #0284C7;
+      background: rgba(2, 132, 199, 0.08);
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .process-card h4 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #0B132B;
+    }
+
+    .process-card p {
+      color: #64748B;
+      font-size: 0.9375rem;
+      line-height: 1.5;
+    }
+
+    /* Process Progress Connecting Line */
+    .process-connector {
+      position: absolute;
+      top: 50%;
+      left: 10%;
+      right: 10%;
+      height: 2px;
+      background: linear-gradient(90deg, #0284C7 0%, #38BDF8 50%, #E2E8F0 100%);
+      z-index: 0;
+      display: none; /* Hide on small viewports */
+    }
+
+    @media (min-width: 869px) {
+      .process-connector {
+        display: block;
+      }
+    }
+
+    /* ==========================================
+       SECTION 6: TRUST & REASSURANCE
+       ========================================== */
+    .trust-section {
+      background: #FFFFFF;
+      border-top: 1px solid #F1F5F9;
+      border-bottom: 1px solid #F1F5F9;
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+
+    @media (max-width: 868px) {
+      .trust-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+    }
+
+    .trust-item {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+    }
+
+    .trust-icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(2, 132, 199, 0.08);
+      color: #0284C7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .trust-item h5 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #0B132B;
+      margin-bottom: 4px;
+    }
+
+    .trust-item p {
+      font-size: 0.9rem;
+      color: #64748B;
+      line-height: 1.5;
+    }
+
+    /* ==========================================
+       SECTION 7: DIRECT CONTACT OPTIONS
+       ========================================== */
+    .direct-contact-section {
+      background: #FAFBFD;
+    }
+
+    .direct-contact-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-top: 36px;
+    }
+
+    @media (max-width: 992px) {
+      .direct-contact-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 540px) {
+      .direct-contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .contact-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 14px;
+      padding: 24px;
+      text-decoration: none;
+      color: inherit;
+      transition: all 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .contact-card:hover {
+      border-color: #0284C7;
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.08);
+      transform: translateY(-2px);
+    }
+
+    .contact-card-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: #F1F5F9;
+      color: #0B132B;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .contact-card:hover .contact-card-icon {
+      background: #0284C7;
+      color: #FFFFFF;
+    }
+
+    .contact-card label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #94A3B8;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .contact-card .contact-val {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #0B132B;
+      word-break: break-all;
+    }
+
+    /* ==========================================
+       SECTION 8: FINAL STATEMENT CTA
+       ========================================== */
+    .final-cta-section {
+      background: linear-gradient(135deg, #0B132B 0%, #1C2541 100%);
+      color: #FFFFFF;
+      padding: 100px 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .final-cta-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 1200px;
+      height: 100%;
+      background: radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .final-cta-content {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .final-cta-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 2.75rem;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 768px) {
+      .final-cta-title {
+        font-size: 2rem;
+      }
+    }
+
+    .final-cta-sub {
+      color: #94A3B8;
+      font-size: 1.25rem;
+      margin-bottom: 36px;
+    }
+
+    /* ==========================================
+       FOOTER (STANDARD ATLAS FOOTER)
+       ========================================== */
+    .atlas-footer {
+      background: #0B132B;
+      color: #94A3B8;
+      padding: 60px 0 30px 0;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.875rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr repeat(3, 1fr);
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    @media (max-width: 768px) {
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .footer-brand p {
+      margin-top: 12px;
+      color: #64748B;
+      max-width: 300px;
+      line-height: 1.5;
+    }
+
+    .footer-col h6 {
+      color: #FFFFFF;
+      font-size: 0.875rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-col a {
+      color: #94A3B8;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-col a:hover {
+      color: #FFFFFF;
+    }
+
+    .footer-bottom {
+      padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    /* Accessibility / Motion Settings */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==========================================
+       NAVBAR (EXACT MATCH - UNCHANGED)
+       ========================================== -->
+  <nav class="atlas-navbar" aria-label="Main Navigation">
+    <a href="index.html" class="atlas-nav-brand">
+      <div class="brand-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
+          <path d="M2 12h20"></path>
+        </svg>
+      </div>
+      <span>Atlas AI</span>
+    </a>
+
+    <button class="atlas-nav-mobile-toggle" id="navToggle" aria-label="Toggle navigation menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    </button>
+
+    <ul class="atlas-nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="story.html">Our Story</a></li>
+      <li><a href="packages.html">Packages</a></li>
+      <li><a href="contact.html" class="active">Contact Us</a></li>
+    </ul>
+  </nav>
+
+  <!-- ==========================================
+       MAIN CONTENT WRAPPER
+       ========================================== -->
+  <main class="atlas-contact-page">
+
+    <!-- SECTION 1: HERO -->
+    <section class="hero-section">
+      <canvas id="heroCanvas" class="hero-bg-canvas"></canvas>
+      <div class="atlas-container hero-content">
+        <div class="atlas-eyebrow">
+          <span class="atlas-eyebrow-dot"></span>
+          LET'S BUILD BETTER CONNECTED CARE
+        </div>
+        <h1 class="atlas-heading-lg">Let's talk about your clinic.</h1>
+        <p class="atlas-subtext">
+          Every healthcare provider operates differently. Tell us how yours works — we'll show you where Atlas can help.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 2: THE POSITIONING & JOURNEY -->
+    <section class="atlas-section positioning-section">
+      <div class="atlas-container">
+        <div class="positioning-grid">
+          
+          <div>
+            <div class="atlas-eyebrow">THE ATLAS POSITIONING</div>
+            <h2 class="atlas-heading-md">You know your patients.<br>We want to understand your operation.</h2>
+            <p class="atlas-subtext" style="margin-bottom: 24px;">
+              From the first patient message to the appointment, follow-up, and everything between — Atlas is designed around the way your clinic already works.
+            </p>
+            <p class="atlas-subtext" style="font-size: 0.95rem; color: #64748B;">
+              Atlas doesn't replace your medical expertise or staff. It sits quietly as the responsive digital layer that ensures no inquiry is missed and every patient stays connected.
+            </p>
+          </div>
+
+          <!-- Journey Card Diagram -->
+          <div class="journey-card">
+            <div class="connection-line">
+              <div class="connection-pulse"></div>
+            </div>
+
+            <div class="journey-path-wrapper">
+              <!-- Node 1 -->
+              <div class="journey-node">
+                <div class="node-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                </div>
+                <div class="node-info">
+                  <h4>Patient Community</h4>
+                  <p>Inquiries via WhatsApp, Web, or Phone</p>
+                </div>
+              </div>
+
+              <!-- Node 2 (Atlas Infrastructure) -->
+              <div class="journey-node atlas-core">
+                <div class="node-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>
+                </div>
+                <div class="node-info">
+                  <h4>Atlas Digital Layer</h4>
+                  <p>24/7 Context, Routing & Management</p>
+                </div>
+              </div>
+
+              <!-- Node 3 -->
+              <div class="journey-node">
+                <div class="node-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+                </div>
+                <div class="node-info">
+                  <h4>Healthcare Team</h4>
+                  <p>Doctors, Receptionists & Admins</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive Pulse Tags -->
+            <div class="interaction-tags">
+              <div class="interaction-tag"><span></span> Inquiry Routing</div>
+              <div class="interaction-tag"><span></span> Booking & Availability</div>
+              <div class="interaction-tag"><span></span> Out-of-hours Response</div>
+              <div class="interaction-tag"><span></span> Smart Escalation</div>
+              <div class="interaction-tag"><span></span> Patient Re-engagement</div>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTIONS 3 & 4: MULTI-STEP DISCOVERY & EMOTIONAL CENTER -->
+    <section class="atlas-section form-section" id="inquiry-form-section">
+      <div class="atlas-container-narrow">
+        
+        <div style="text-align: center; margin-bottom: 40px;">
+          <div class="atlas-eyebrow">CLINIC DISCOVERY EXPERIENCE</div>
+          <h2 class="atlas-heading-md">Tell us about your clinic.</h2>
+          <p class="atlas-subtext">Let's explore how Atlas can integrate into your current operations.</p>
+        </div>
+
+        <div class="form-wrapper">
+          
+          <!-- Progress Header Tabs -->
+          <div class="form-progress-bar">
+            <div class="progress-step-tab active" id="tab-step-1">
+              <div class="step-num">1</div>
+              <span class="step-title">Organization</span>
+            </div>
+            <div class="progress-step-tab" id="tab-step-2">
+              <div class="step-num">2</div>
+              <span class="step-title">Operations</span>
+            </div>
+            <div class="progress-step-tab" id="tab-step-3">
+              <div class="step-num">3</div>
+              <span class="step-title">Workflow & Focus</span>
+            </div>
+          </div>
+
+          <form id="atlasDiscoveryForm" onsubmit="handleFormSubmit(event)">
+            <div class="form-body">
+              
+              <!-- STEP 01: ORGANIZATION -->
+              <div class="step-panel active" id="step-1">
+                <div class="form-step-heading">
+                  <h3>STEP 01 — Tell us about your organization</h3>
+                  <p>Basic details to help us personalize our response.</p>
+                </div>
+
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label class="form-label" for="clinicName">Clinic / Hospital Name *</label>
+                    <input type="text" id="clinicName" class="form-input" placeholder="e.g. Apex Health Clinic" required>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="userName">Your Full Name *</label>
+                    <input type="text" id="userName" class="form-input" placeholder="e.g. Dr. Sarah Jenkins" required>
+                  </div>
+
+                  <div class="form-group full-width">
+                    <label class="form-label">Your Primary Role *</label>
+                    <div class="chip-grid">
+                      <label class="chip-card">
+                        <input type="radio" name="userRole" value="Doctor" required>
+                        <span class="chip-icon">✓</span>
+                        Doctor
+                      </label>
+                      <label class="chip-card">
+                        <input type="radio" name="userRole" value="Clinic Owner">
+                        <span class="chip-icon">✓</span>
+                        Clinic Owner
+                      </label>
+                      <label class="chip-card">
+                        <input type="radio" name="userRole" value="Hospital Administrator">
+                        <span class="chip-icon">✓</span>
+                        Hospital Admin
+                      </label>
+                      <label class="chip-card">
+                        <input type="radio" name="userRole" value="Operations Manager">
+                        <span class="chip-icon">✓</span>
+                        Operations Manager
+                      </label>
+                      <label class="chip-card">
+                        <input type="radio" name="userRole" value="Practice Manager">
+                        <span class="chip-icon">✓</span>
+                        Practice Manager
+                      </label>
+                      <label class="chip-card">
+                        <input type="radio" name="userRole" value="IT / Technology">
+                        <span class="chip-icon">✓</span>
+                        IT / Technology
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="userEmail">Email Address *</label>
+                    <input type="email" id="userEmail" class="form-input" placeholder="s.jenkins@apexhealth.com" required>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="userPhone">Phone / WhatsApp *</label>
+                    <input type="tel" id="userPhone" class="form-input" placeholder="+1 (555) 000-0000" required>
+                  </div>
+
+                  <div class="form-group full-width">
+                    <label class="form-label" for="userLocation">Country / City</label>
+                    <input type="text" id="userLocation" class="form-input" placeholder="e.g. London, UK">
+                  </div>
+                </div>
+
+                <div class="form-navigation">
+                  <div></div>
+                  <button type="button" class="atlas-btn-primary" onclick="goToStep(2)">
+                    Continue to Operations
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- STEP 02: OPERATIONS -->
+              <div class="step-panel" id="step-2">
+                <div class="form-step-heading">
+                  <h3>STEP 02 — What does your operation look like?</h3>
+                  <p>Understanding your scale helps us tailor the connectivity structure.</p>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 24px;">
+                  <label class="form-label">How many doctors currently practice at your clinic?</label>
+                  <div class="chip-grid">
+                    <label class="chip-card"><input type="radio" name="doctorCount" value="1–5"><span class="chip-icon">✓</span> 1–5</label>
+                    <label class="chip-card"><input type="radio" name="doctorCount" value="6–10"><span class="chip-icon">✓</span> 6–10</label>
+                    <label class="chip-card"><input type="radio" name="doctorCount" value="11–25"><span class="chip-icon">✓</span> 11–25</label>
+                    <label class="chip-card"><input type="radio" name="doctorCount" value="26–50"><span class="chip-icon">✓</span> 26–50</label>
+                    <label class="chip-card"><input type="radio" name="doctorCount" value="50+"><span class="chip-icon">✓</span> 50+</label>
+                  </div>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 24px;">
+                  <label class="form-label">How many physical locations do you manage?</label>
+                  <div class="chip-grid">
+                    <label class="chip-card"><input type="radio" name="locationCount" value="1"><span class="chip-icon">✓</span> 1 Single location</label>
+                    <label class="chip-card"><input type="radio" name="locationCount" value="2–5"><span class="chip-icon">✓</span> 2–5 locations</label>
+                    <label class="chip-card"><input type="radio" name="locationCount" value="6–10"><span class="chip-icon">✓</span> 6–10 locations</label>
+                    <label class="chip-card"><input type="radio" name="locationCount" value="10+"><span class="chip-icon">✓</span> 10+ locations</label>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">How do patients currently contact your team? (Select all that apply)</label>
+                  <div class="chip-grid chip-grid-wide">
+                    <label class="chip-card"><input type="checkbox" name="channels" value="WhatsApp"><span class="chip-icon">✓</span> WhatsApp</label>
+                    <label class="chip-card"><input type="checkbox" name="channels" value="Website"><span class="chip-icon">✓</span> Website Inquiries</label>
+                    <label class="chip-card"><input type="checkbox" name="channels" value="Phone"><span class="chip-icon">✓</span> Direct Phone Call</label>
+                    <label class="chip-card"><input type="checkbox" name="channels" value="Social media"><span class="chip-icon">✓</span> Social Media</label>
+                    <label class="chip-card"><input type="checkbox" name="channels" value="Walk-in"><span class="chip-icon">✓</span> Walk-in Reception</label>
+                  </div>
+                </div>
+
+                <div class="form-navigation">
+                  <button type="button" class="atlas-btn-secondary" onclick="goToStep(1)">Back</button>
+                  <button type="button" class="atlas-btn-primary" onclick="goToStep(3)">
+                    Continue to Support Needs
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- STEP 03: WORKFLOW & EMOTIONAL CENTER -->
+              <div class="step-panel" id="step-3">
+                <div class="form-step-heading">
+                  <h3>STEP 03 — Where do you need the most support?</h3>
+                  <p>Select areas where operational friction occurs today.</p>
+                </div>
+
+                <div class="chip-grid chip-grid-wide" style="margin-bottom: 28px;">
+                  <label class="chip-card"><input type="checkbox" name="supportAreas" value="Patient Communication"><span class="chip-icon">✓</span> Patient communication</label>
+                  <label class="chip-card"><input type="checkbox" name="supportAreas" value="Appointment Management"><span class="chip-icon">✓</span> Appointment booking</label>
+                  <label class="chip-card"><input type="checkbox" name="supportAreas" value="Out-of-hours Enquiries"><span class="chip-icon">✓</span> Out-of-hours inquiries</label>
+                  <label class="chip-card"><input type="checkbox" name="supportAreas" value="WhatsApp Integration"><span class="chip-icon">✓</span> WhatsApp automation</label>
+                  <label class="chip-card"><input type="checkbox" name="supportAreas" value="Follow-ups"><span class="chip-icon">✓</span> Patient follow-ups</label>
+                  <label class="chip-card"><input type="checkbox" name="supportAreas" value="Doctor Availability"><span class="chip-icon">✓</span> Doctor availability updates</label>
+                  <label class="chip-card"><input type="checkbox" name="supportAreas" value="Reducing Reception Workload"><span class="chip-icon">✓</span> Reducing reception load</label>
+                  <label class="chip-card"><input type="checkbox" name="supportAreas" value="Business Analytics"><span class="chip-icon">✓</span> Operations analytics</label>
+                </div>
+
+                <!-- SECTION 4 INTEGRATED: THE "TELL US WHAT'S HARD" FIELD -->
+                <div class="emotional-center-box">
+                  <div class="form-group">
+                    <label class="form-label" style="font-size: 1.05rem; color: #0B132B;">
+                      What's currently taking more time than it should?
+                    </label>
+                    <p style="font-size: 0.85rem; color: #64748B; margin-bottom: 10px;">
+                      Tell us where your team feels the pressure. There is no wrong answer.
+                    </p>
+                    
+                    <textarea id="hardField" class="form-textarea" rows="4" placeholder="e.g. 'Patients message us after hours when we're closed...', 'Our receptionists spend half their day answering basic pricing and location questions...'"></textarea>
+                    
+                    <!-- Quick Prompt Pills -->
+                    <div class="prompt-suggestions">
+                      <span class="prompt-pill" onclick="appendPrompt('Patients message us after hours...')">+ "Patients message after hours"</span>
+                      <span class="prompt-pill" onclick="appendPrompt('Reception spends hours answering routine questions...')">+ "Reception workload is too high"</span>
+                      <span class="prompt-pill" onclick="appendPrompt('We lose track of patient follow-ups...')">+ "Follow-up tracking is difficult"</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-navigation">
+                  <button type="button" class="atlas-btn-secondary" onclick="goToStep(2)">Back</button>
+                  <button type="submit" class="atlas-btn-primary">
+                    Submit Inquiry & Request Proposal
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- SUCCESS CONFIRMATION -->
+              <div class="form-success-state" id="formSuccess">
+                <div class="success-icon">✓</div>
+                <h3 class="atlas-heading-md" style="margin-bottom: 12px;">We've received your clinic profile.</h3>
+                <p class="atlas-subtext" style="max-width: 520px; margin: 0 auto 24px auto;">
+                  Thank you for sharing how your clinic operates. An Atlas healthcare systems specialist is reviewing your notes and will reach out with a tailored recommendation within 24 hours.
+                </p>
+                <a href="index.html" class="atlas-btn-secondary">Return to Main Website</a>
+              </div>
+
+            </div>
+          </form>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: WHAT HAPPENS NEXT -->
+    <section class="atlas-section process-section">
+      <div class="atlas-container">
+        
+        <div style="text-align: center; max-width: 680px; margin: 0 auto;">
+          <div class="atlas-eyebrow">OUR METHODOLOGY</div>
+          <h2 class="atlas-heading-md">You tell us how you work.<br>We show you where Atlas fits.</h2>
+          <p class="atlas-subtext">No high-pressure sales pitches. Just a collaborative process to streamline your operations.</p>
+        </div>
+
+        <div class="process-grid">
+          <div class="process-connector"></div>
+
+          <div class="process-card">
+            <div class="process-num">01</div>
+            <h4>Understand</h4>
+            <p>We review your clinic's patient communication flows, peak traffic hours, and operational friction points.</p>
+          </div>
+
+          <div class="process-card">
+            <div class="process-num">02</div>
+            <h4>Map</h4>
+            <p>We identify where Atlas can support your existing staff without forcing changes to your clinical routine.</p>
+          </div>
+
+          <div class="process-card">
+            <div class="process-num">03</div>
+            <h4>Build</h4>
+            <p>We present a tailored Atlas configuration and package designed specifically for your healthcare organization.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 6: TRUST / REASSURANCE -->
+    <section class="atlas-section trust-section">
+      <div class="atlas-container">
+        <div class="trust-grid">
+          
+          <div class="trust-item">
+            <div class="trust-icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div>
+              <h5>No Pressure Engagement</h5>
+              <p>We are here to understand whether Atlas is genuinely useful for your organization before any commitments.</p>
+            </div>
+          </div>
+
+          <div class="trust-item">
+            <div class="trust-icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div>
+              <h5>Built Around Your Team</h5>
+              <p>Atlas supports your existing receptionists and medical staff rather than asking you to replace them.</p>
+            </div>
+          </div>
+
+          <div class="trust-item">
+            <div class="trust-icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </div>
+            <div>
+              <h5>Your Patients Stay Yours</h5>
+              <p>Atlas strengthens the trusted connection between healthcare providers and the communities they serve.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: DIRECT CONTACT -->
+    <section class="atlas-section direct-contact-section">
+      <div class="atlas-container">
+        
+        <div style="text-align: center; margin-bottom: 40px;">
+          <h2 class="atlas-heading-md">Prefer to speak directly?</h2>
+          <p class="atlas-subtext">Reach out through any of our direct healthcare communication lines.</p>
+        </div>
+
+        <div class="direct-contact-grid">
+          
+          <a href="mailto:{{CONTACT_EMAIL}}" class="contact-card">
+            <div>
+              <div class="contact-card-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
+              <label>Direct Email</label>
+              <div class="contact-val">{{CONTACT_EMAIL}}</div>
+            </div>
+          </a>
+
+          <a href="https://wa.me/{{WHATSAPP_NUMBER}}" class="contact-card" target="_blank" rel="noopener">
+            <div>
+              <div class="contact-card-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              </div>
+              <label>WhatsApp Line</label>
+              <div class="contact-val">{{WHATSAPP_NUMBER}}</div>
+            </div>
+          </a>
+
+          <a href="tel:{{PHONE_NUMBER}}" class="contact-card">
+            <div>
+              <div class="contact-card-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <label>Phone Desk</label>
+              <div class="contact-val">{{PHONE_NUMBER}}</div>
+            </div>
+          </a>
+
+          <div class="contact-card">
+            <div>
+              <div class="contact-card-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <label>Headquarters</label>
+              <div class="contact-val">{{HEADQUARTERS_LOCATION}}</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 8: FINAL CTA -->
+    <section class="final-cta-section">
+      <div class="atlas-container final-cta-content">
+        <h2 class="final-cta-title">
+          Your team takes care of the patient.<br>
+          We'll help take care of the connection.
+        </h2>
+        <p class="final-cta-sub">Let's discuss how Atlas fits into your clinic's vision.</p>
+        <button onclick="scrollToForm()" class="atlas-btn-primary" style="font-size: 1.1rem; padding: 18px 36px;">
+          Start a Conversation
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==========================================
+       FOOTER (STANDARD ATLAS FOOTER)
+       ========================================== -->
+  <footer class="atlas-footer">
+    <div class="atlas-container">
+      <div class="footer-grid">
+        
+        <div class="footer-brand">
+          <a href="index.html" class="atlas-nav-brand" style="color: #FFFFFF;">
+            <div class="brand-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+            </div>
+            <span>Atlas AI</span>
+          </a>
+          <p>Digital healthcare infrastructure supporting medical providers and patient communication worldwide.</p>
+        </div>
+
+        <div class="footer-col">
+          <h6>Navigation</h6>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="story.html">Our Story</a></li>
+            <li><a href="packages.html">Packages</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h6>Platform</h6>
+          <ul>
+            <li><a href="#">Patient Communication</a></li>
+            <li><a href="#">WhatsApp Integration</a></li>
+            <li><a href="#">Appointment Engine</a></li>
+            <li><a href="#">Emergency Routing</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h6>Compliance & Governance</h6>
+          <ul>
+            <li><a href="#">HIPAA Compliance</a></li>
+            <li><a href="#">Data Protection</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 Atlas AI Inc. All rights reserved. Healthcare infrastructure platform.</div>
+        <div style="display: flex; gap: 20px;">
+          <a href="#" style="color: #64748B; text-decoration: none;">Privacy</a>
+          <a href="#" style="color: #64748B; text-decoration: none;">Terms</a>
+          <a href="#" style="color: #64748B; text-decoration: none;">Security</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================
+       VANILLA JAVASCRIPT LOGIC
+       ========================================== -->
+  <script>
+    // 1. Mobile Navigation Toggle
+    const navToggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    if (navToggle) {
+      navToggle.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+      });
+    }
+
+    // 2. Chip / Radio Card Selection Highlighting
+    document.querySelectorAll('.chip-card').forEach(card => {
+      const input = card.querySelector('input');
+      
+      if (input) {
+        input.addEventListener('change', () => {
+          if (input.type === 'radio') {
+            const name = input.name;
+            document.querySelectorAll(`input[name="${name}"]`).forEach(radio => {
+              radio.closest('.chip-card').classList.remove('selected');
+            });
+            if (input.checked) {
+              card.classList.add('selected');
+            }
+          } else if (input.type === 'checkbox') {
+            if (input.checked) {
+              card.classList.add('selected');
+            } else {
+              card.classList.remove('selected');
+            }
+          }
+        });
+      }
+    });
+
+    // 3. Multi-step Form Wizard Logic
+    let currentStep = 1;
+
+    function goToStep(step) {
+      // Validate step 1 required fields if moving forward
+      if (step > 1 && currentStep === 1) {
+        const clinicName = document.getElementById('clinicName').value.trim();
+        const userName = document.getElementById('userName').value.trim();
+        const userEmail = document.getElementById('userEmail').value.trim();
+        const userPhone = document.getElementById('userPhone').value.trim();
+        const roleSelected = document.querySelector('input[name="userRole"]:checked');
+
+        if (!clinicName || !userName || !userEmail || !userPhone || !roleSelected) {
+          alert('Please fill in all required fields (*) in Step 1 before continuing.');
+          return;
+        }
+      }
+
+      // Hide all panels
+      document.querySelectorAll('.step-panel').forEach(panel => panel.classList.remove('active'));
+      // Remove active states on tabs
+      document.querySelectorAll('.progress-step-tab').forEach(tab => {
+        tab.classList.remove('active');
+      });
+
+      // Show targeted step panel
+      const targetPanel = document.getElementById(`step-${step}`);
+      if (targetPanel) {
+        targetPanel.classList.add('active');
+      }
+
+      // Update progress tab styling
+      for (let i = 1; i <= 3; i++) {
+        const tab = document.getElementById(`tab-step-${i}`);
+        if (i < step) {
+          tab.classList.add('completed');
+        } else if (i === step) {
+          tab.classList.add('active');
+        }
+      }
+
+      currentStep = step;
+    }
+
+    // 4. Helper function for "Tell Us What's Hard" Prompt Pills
+    function appendPrompt(text) {
+      const textarea = document.getElementById('hardField');
+      if (textarea) {
+        if (textarea.value.length > 0) {
+          textarea.value += '\n' + text;
+        } else {
+          textarea.value = text;
+        }
+        textarea.focus();
+      }
+    }
+
+    // 5. Handle Form Submit
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      
+      // Hide active panel and progress bar
+      document.querySelectorAll('.step-panel').forEach(panel => panel.classList.remove('active'));
+      document.querySelector('.form-progress-bar').style.display = 'none';
+      
+      // Show Success state
+      const successBox = document.getElementById('formSuccess');
+      if (successBox) {
+        successBox.style.display = 'block';
+      }
+    }
+
+    // 6. Smooth Scroll back to form
+    function scrollToForm() {
+      const formSection = document.getElementById('inquiry-form-section');
+      if (formSection) {
+        formSection.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    // 7. Ambient Background Canvas Animation (Hero)
+    (function initHeroCanvas() {
+      const canvas = document.getElementById('heroCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      let width = canvas.width = window.innerWidth;
+      let height = canvas.height = canvas.offsetHeight || 300;
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = canvas.offsetHeight || 300;
+      });
+
+      // Simple flowing sine waves representing digital connection signals
+      let step = 0;
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+        ctx.lineWidth = 1.5;
+        
+        // Line 1 (Atlas Blue Accent)
+        ctx.beginPath();
+        ctx.strokeStyle = 'rgba(2, 132, 199, 0.15)';
+        for (let x = 0; x < width; x += 10) {
+          let y = Math.sin((x * 0.005) + (step * 0.02)) * 30 + (height / 2);
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        // Line 2 (Light Cyan Accent)
+        ctx.beginPath();
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.25)';
+        for (let x = 0; x < width; x += 10) {
+          let y = Math.cos((x * 0.004) + (step * 0.015)) * 20 + (height / 2 + 15);
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        step += 1;
+        requestAnimationFrame(animate);
+      }
+
+      // Respect prefers-reduced-motion
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        animate();
+      }
+    })();
+  </script>
+</body>
+</html>
